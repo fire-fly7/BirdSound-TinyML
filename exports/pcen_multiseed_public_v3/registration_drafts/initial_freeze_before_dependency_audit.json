@@ -1,0 +1,301 @@
+{
+  "protocol": {
+    "protocol_id": "pcen_multiseed_public_v3",
+    "status": "designed_after_official_metadata_audit_before_any_new_domain_model_scores",
+    "source_profile": "configs/datasets/pcen_stateful_v2.json",
+    "source_split_policy": "freeze existing recordist-disjoint training and validation; do not reinterpret validation as independent test",
+    "seeds": [
+      42,
+      123,
+      2026,
+      3407,
+      7777,
+      11,
+      29,
+      97,
+      2027,
+      8191
+    ],
+    "initial_replication_seeds": [
+      42,
+      123,
+      2026,
+      3407,
+      7777
+    ],
+    "exploratory_reference_seed": 42,
+    "fresh_replication_seeds": [
+      123,
+      2026,
+      3407,
+      7777,
+      11,
+      29,
+      97,
+      2027,
+      8191
+    ],
+    "stopping_rule": "complete all nine fresh seeds for confirmatory seed analysis; do not stop early based on the first four seed effects or p-values",
+    "epochs": 30,
+    "batch_size": 32,
+    "patience": 8,
+    "selection": "source_validation_recording_macro_f1_only",
+    "calibration_windows": 256,
+    "calibration_policy": "same uniformly spaced source-training window indices across seeds; fitted training normalization only",
+    "precisions": [
+      "FP32",
+      "INT8"
+    ],
+    "methods": [
+      {
+        "id": "logmel",
+        "family": "single",
+        "feature": "LogMel",
+        "role": "baseline"
+      },
+      {
+        "id": "pcen",
+        "family": "single",
+        "feature": "PCEN",
+        "role": "baseline_recording_stateful"
+      },
+      {
+        "id": "mfcc",
+        "family": "single",
+        "feature": "MFCC",
+        "role": "baseline_native_13_dimensions"
+      },
+      {
+        "id": "delta",
+        "family": "single",
+        "feature": "DeltaLogMel",
+        "role": "baseline"
+      },
+      {
+        "id": "pcen_embedding",
+        "family": "fusion",
+        "pair": "pcen",
+        "stage": "embedding",
+        "role": "primary_fusion_fixed_after_development"
+      },
+      {
+        "id": "duplicate_embedding",
+        "family": "fusion",
+        "pair": "duplicate",
+        "stage": "embedding",
+        "role": "matched_architecture_capacity_control"
+      },
+      {
+        "id": "pcen_input",
+        "family": "fusion",
+        "pair": "pcen",
+        "stage": "input",
+        "role": "negative_early_fusion_control"
+      },
+      {
+        "id": "pcen_decision",
+        "family": "fusion",
+        "pair": "pcen",
+        "stage": "decision",
+        "role": "secondary_fusion"
+      }
+    ],
+    "public_data": {
+      "repository": "DBD-research-group/BirdSet",
+      "revision": "806ed2cda4ddcbe6efa194ccafff930aa0e557ce",
+      "candidate_new_domains": [
+        "POW",
+        "HSN",
+        "SNE"
+      ],
+      "primary_candidate": "POW",
+      "audited_target_coverage": {
+        "POW": 6,
+        "HSN": 2,
+        "SNE": 3,
+        "SSW_expanded": 7
+      },
+      "coverage_caveat": "only American Robin is shared by all four soundscape sets; do not average these as interchangeable eight-class tests",
+      "existing_development_domains": [
+        "DB3V",
+        "SSW_positive_common_197_recordings"
+      ],
+      "expanded_development_evaluation": "SSW official test_5s with all target-positive and annotation-negative segments, excluding the 14 historical support recordings",
+      "threshold_calibration": "SSW historical 14 support recordings only; no gradient updates",
+      "new_domain_gate": "audit target coverage and original-recording overlap before selection; verify raw-audio/PCM fingerprints before claiming independent confirmation",
+      "negative_definition": "no annotated occurrence of any of the eight targets; separate non-target-bird and no-bird-annotation strata; not a human-reviewed training Other class"
+    },
+    "evaluation": {
+      "primary_precision": "INT8",
+      "primary_comparison": "pcen_embedding versus PCEN single and versus LogMel single; also report MFCC, Delta and duplicate control",
+      "primary_endpoint": "POW supported-target macro average precision on all 4560 official segments, including multi-target and annotation-negative clips; fixed six annotated targets, with rare-class support disclosed",
+      "secondary_endpoints": [
+        "target_singleton_macro_f1",
+        "globally_singleton_macro_f1_for_legacy_comparability",
+        "target_positive_top1_hit",
+        "per_class_average_precision",
+        "per_class_precision_recall_f1",
+        "presence_auroc",
+        "presence_auprc",
+        "test_false_positive_rate_at_development_fixed_threshold",
+        "test_presence_recall_at_development_fixed_threshold"
+      ],
+      "primary_supported_codes": [
+        "rewbla",
+        "norcar",
+        "brncre",
+        "amecro",
+        "amered",
+        "amerob"
+      ],
+      "positive_coverage_warning": "POW has only 38 globally-singleton target clips and some targets have 1-2 positives; retain all classes in supported-target mAP, separately disclose all class supports and wide uncertainty",
+      "rejection_score": "maximum of eight class probabilities; reject when score is below threshold",
+      "threshold_rule": "5th percentile (lower order statistic) of target-positive support-clip scores; freeze separately per model, seed and precision; this targets support presence recall, not species-classification recall",
+      "reporting": "supported and absent species, class counts, constant source-majority and uniform-random expected Top1; keep full natural class prevalence",
+      "other_training": false
+    },
+    "statistics": {
+      "seed_reporting": "all ten descriptive replications and nine fresh-seed confirmatory effects separately; first five are an initial replication stage only",
+      "unit": "original recording; use site/day as higher cluster when available; never bootstrap overlapping one-second windows as independent",
+      "paired_cluster_bootstrap_repetitions": 10000,
+      "confidence_level": 0.95,
+      "bootstrap_seed": 99173,
+      "primary_seed_test": "exact two-sided paired sign-flip on nine fresh-seed POW mAP differences, conditional on this fixed corpus, followed by Holm adjustment for the two contrasts",
+      "primary_multiplicity": "Holm correction for two prespecified primary contrasts",
+      "small_seed_caveat": "five seeds alone have minimum two-sided sign-flip p=2/32; nine fresh seeds have minimum p=2/512. POW has only four upstream recording groups, so seed significance does not establish new-site population generalization",
+      "decision_rule": "report paired effect sizes and cluster intervals; claim cross-domain consistency only if replicated on each prespecified confirmation domain, with no material regression hidden by averaging"
+    },
+    "output": "exports/pcen_multiseed_public_v3"
+  },
+  "config_sha256": "e1bba06ae664e161f7fb170e7ffbc9e7423cf5d26805f09d4cee09bb967c12ef",
+  "source_profile": {
+    "dataset_id": "birdset_focal8_pcen_stateful_v2",
+    "labels": [
+      "Agelaius_phoeniceus",
+      "Cardinalis_cardinalis",
+      "Certhia_americana",
+      "Corvus_brachyrhynchos",
+      "Setophaga_aestiva",
+      "Setophaga_ruticilla",
+      "Spinus_tristis",
+      "Turdus_migratorius"
+    ],
+    "manifest": "src/dataset_processing/output/PCEN_full_chain_v2/manifest.json",
+    "manifest_sha256": "58b869ca5bfdbe55b54a1164c03b44e65f5f1c4f8060bc0776132f4b7313ce80",
+    "feature_dirs": {
+      "LogMel": "src/dataset_processing/output/PCEN_full_chain_v2/source/LogMel",
+      "PCEN": "src/dataset_processing/output/PCEN_full_chain_v2/source/PCENStateful",
+      "MFCC": "src/dataset_processing/output/PCEN_full_chain_v2/source/MFCC"
+    },
+    "external_dirs": {
+      "LogMel": {
+        "db3v": "src/dataset_processing/output/PCEN_full_chain_v2/db3v/LogMel",
+        "ssw": "src/dataset_processing/output/PCEN_full_chain_v2/ssw/LogMel/test"
+      },
+      "PCEN": {
+        "db3v": "src/dataset_processing/output/PCEN_full_chain_v2/db3v/PCENStateful",
+        "ssw": "src/dataset_processing/output/PCEN_full_chain_v2/ssw/PCENStateful/test"
+      },
+      "MFCC": {
+        "db3v": "src/dataset_processing/output/PCEN_full_chain_v2/db3v/MFCC",
+        "ssw": "src/dataset_processing/output/PCEN_full_chain_v2/ssw/MFCC/test"
+      }
+    },
+    "experiment_output": "exports/fusion_stages_pcen_stateful_v2",
+    "pcen_mode": "recording_stateful",
+    "pcen_context": "source/SSW original recording; DB3V each physical 8-second file",
+    "frontend_specs": {
+      "LogMel": {
+        "kind": "LogMel",
+        "mel_bands": 40,
+        "coefficients": null,
+        "shape": [
+          32,
+          40
+        ],
+        "base_frontend_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2",
+        "revision": 1,
+        "sha256": "2ed11364ec8d1b8db6e03a60773565824be2a20bca4a6f0c4e15b2fcdb9db11d"
+      },
+      "PCEN": {
+        "kind": "PCENStateful",
+        "mel_bands": 40,
+        "coefficients": null,
+        "shape": [
+          32,
+          40
+        ],
+        "base_frontend_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2",
+        "revision": 2,
+        "state_policy": "carry_iir_delay_within_recording",
+        "gap_policy": "process_context_or_reset",
+        "stft_policy": "legacy_window_local_32_frames",
+        "initialization": "librosa_default_zi",
+        "sha256": "5236a2eeb7a611ce36285b724da176283d70bf0fbeb1a99d63bfa3d4e359f689"
+      },
+      "MFCC": {
+        "kind": "MFCC",
+        "mel_bands": 128,
+        "coefficients": 13,
+        "shape": [
+          32,
+          13
+        ],
+        "base_frontend_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2",
+        "revision": 1,
+        "sha256": "f557942771e9f87a5c378ab590d9db685b0dc73fb36cc618914a653ddad14aae"
+      }
+    },
+    "external_role": "previously observed development evaluation"
+  },
+  "source_inputs": {
+    "src\\dataset_processing\\output\\PCEN_full_chain_v2\\source\\LogMel\\train_data.npy": "cff46f82343676d3ff6f109fcaaac5c0fdab1154be39e453b68ed8b3651ffeb9",
+    "src\\dataset_processing\\output\\PCEN_full_chain_v2\\source\\LogMel\\train_label.npy": "984adc7ee711c48a3ab693616a6c2168fd3516419ea70a6c0d52c64f18b950f3",
+    "src\\dataset_processing\\output\\PCEN_full_chain_v2\\source\\LogMel\\train_recording_index.npy": "717320663a0254d68360254ad268b0131a65cac35c8ed881d7f087e5393392a6",
+    "src\\dataset_processing\\output\\PCEN_full_chain_v2\\source\\LogMel\\train_sample_weight.npy": "30a117c926d80da749b2f31b939e19aa3ed2555f885ddfdbb51d480248c17bd4",
+    "src\\dataset_processing\\output\\PCEN_full_chain_v2\\source\\LogMel\\validation_data.npy": "0d2d8f8621e08c523a8e1e5838f14916c11e9a1fcd58b8ad985a1a09399d1681",
+    "src\\dataset_processing\\output\\PCEN_full_chain_v2\\source\\LogMel\\validation_label.npy": "6df6d92a3f32b6f63a933fccc6c501f820ef772c324115674fb2dc96dbcb09ac",
+    "src\\dataset_processing\\output\\PCEN_full_chain_v2\\source\\LogMel\\validation_recording_index.npy": "6d2a26aebce4ef5ec6a16f77149ca72bb613f6bd0a38ef613fbaf85f40a7f89a",
+    "src\\dataset_processing\\output\\PCEN_full_chain_v2\\source\\PCENStateful\\train_data.npy": "e40742d9c6ba478cac458502582e31a7e6975f3b051ecd8fe58af7303f5f242e",
+    "src\\dataset_processing\\output\\PCEN_full_chain_v2\\source\\PCENStateful\\train_label.npy": "984adc7ee711c48a3ab693616a6c2168fd3516419ea70a6c0d52c64f18b950f3",
+    "src\\dataset_processing\\output\\PCEN_full_chain_v2\\source\\PCENStateful\\train_recording_index.npy": "717320663a0254d68360254ad268b0131a65cac35c8ed881d7f087e5393392a6",
+    "src\\dataset_processing\\output\\PCEN_full_chain_v2\\source\\PCENStateful\\train_sample_weight.npy": "30a117c926d80da749b2f31b939e19aa3ed2555f885ddfdbb51d480248c17bd4",
+    "src\\dataset_processing\\output\\PCEN_full_chain_v2\\source\\PCENStateful\\validation_data.npy": "e3c5727ef0f95e235ea1f5475480074a1d1fb58cd7a8841a866762983245a1ca",
+    "src\\dataset_processing\\output\\PCEN_full_chain_v2\\source\\PCENStateful\\validation_label.npy": "6df6d92a3f32b6f63a933fccc6c501f820ef772c324115674fb2dc96dbcb09ac",
+    "src\\dataset_processing\\output\\PCEN_full_chain_v2\\source\\PCENStateful\\validation_recording_index.npy": "6d2a26aebce4ef5ec6a16f77149ca72bb613f6bd0a38ef613fbaf85f40a7f89a",
+    "src\\dataset_processing\\output\\PCEN_full_chain_v2\\source\\MFCC\\train_data.npy": "787d0a173fe5c65d406ebe4c8d050733af86362cd63ef84c3f675e7b3ca071a8",
+    "src\\dataset_processing\\output\\PCEN_full_chain_v2\\source\\MFCC\\train_label.npy": "984adc7ee711c48a3ab693616a6c2168fd3516419ea70a6c0d52c64f18b950f3",
+    "src\\dataset_processing\\output\\PCEN_full_chain_v2\\source\\MFCC\\train_recording_index.npy": "717320663a0254d68360254ad268b0131a65cac35c8ed881d7f087e5393392a6",
+    "src\\dataset_processing\\output\\PCEN_full_chain_v2\\source\\MFCC\\train_sample_weight.npy": "30a117c926d80da749b2f31b939e19aa3ed2555f885ddfdbb51d480248c17bd4",
+    "src\\dataset_processing\\output\\PCEN_full_chain_v2\\source\\MFCC\\validation_data.npy": "e5c19ceb14f47bd6d24bf8492135fe027173da4d636e2e26d7b12dbc5a0e59ad",
+    "src\\dataset_processing\\output\\PCEN_full_chain_v2\\source\\MFCC\\validation_label.npy": "6df6d92a3f32b6f63a933fccc6c501f820ef772c324115674fb2dc96dbcb09ac",
+    "src\\dataset_processing\\output\\PCEN_full_chain_v2\\source\\MFCC\\validation_recording_index.npy": "6d2a26aebce4ef5ec6a16f77149ca72bb613f6bd0a38ef613fbaf85f40a7f89a"
+  },
+  "public_cache_summaries": {
+    "POW": "c6eaff5d4f8c20587e9a9b5ec5d64ff93706ba2f7169c1f7b1054fc3c82825f3",
+    "HSN": "dde4b78e2b734760e92743f963ee4e7dda335d01203320c1f9ab73b990ea59a7",
+    "SNE": "8aa9aa992ada60847af59aee5478be2ff27b589e007beb2ff854eb6a9a707d2a",
+    "SSW_support": "d92ec6291cbc9ce0674c9b8bc90cbe390798e83a8085bb2ead3889d672d30744"
+  },
+  "public_metadata_audit_sha256": "917d2d82c7f78e1b4e4e9af337438d22d638c605d8b3a84914ea46a6e220c9df",
+  "implementation_sha256": {
+    "benchmark_active_training.py": "f68bbf134d8b6b8255332aa2c17f95073e61fdb5589fc888d7cb28fbf6939ac1",
+    "run_fusion_stages_8class.py": "97802c6fdc2ea078977bc1f241ebc02a33a8c6f4960c80dd990df196b8862b44",
+    "staged_fusion.py": "e6fd5be58b62ea3fae256a43ff2c9090de73645549dac0467c5a8dc0a583a1a8",
+    "frontend_runtime.py": "7f606a1aef243d280777c7b829c081eca5ec5a55d4df8f03aad1befd0874cd69",
+    "int8_inference.py": "0197d55422d36fe85d0a837a3622ccf7201f4b32ae51b967718f71df9b7700af",
+    "pcen_stateful.py": "928843386f4ee39a892be011698f6b43d85219441b5d18b1f9ec1808a89e7ab6",
+    "feature_frontends.py": "daa7d1b522ee3a584165c7edd00a26a52b20fc8fcbc313e9386302d656899c2a",
+    "multiseed_public_protocol.py": "6248fb164d6c77b2511c0d55538e0065665f3a8363b6b4141ff823e3fe9464f0",
+    "public_soundscape_metrics.py": "d759569a13fe05c3a5bfb355bc78b562bf3bf9bf3107f54af3b5e0ef371bb6c5",
+    "paired_seed_statistics.py": "5f5952ab4dbaef0d1081073563e09644b104b4e1d4c8add1ed39e587183de7f8",
+    "evaluate_public_soundscapes_v3.py": "276f15ff0e7ddc016dd95f1b033ee625787098c1edb48d597786cc3b5adb4965",
+    "report_public_multiseed_v3.py": "33c49a1012669a2a27c3d78a97d9a41e06aba29a2bc1a9a904a69caecd7360f3"
+  },
+  "frozen_at": "2026-11-16T01:25:28.848134+09:00",
+  "new_domain_scores_opened": false,
+  "data_preparation_driver_sha256": "054a931fc3c1e3a74012191172dbe6adeb55130bc7de76837519cfcfeb95568d",
+  "initial_feature_driver_archive": {
+    "initial_feature_driver.py": "835f62d3e9439d3166f85063ec1d6f39dfc0a2afffb4b92c4daa2512e2ea2c58"
+  }
+}

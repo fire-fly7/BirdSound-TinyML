@@ -1,0 +1,226 @@
+{
+  "seed": 29,
+  "epochs": 30,
+  "pairs": [
+    "pcen"
+  ],
+  "stages": [
+    "input",
+    "embedding",
+    "decision"
+  ],
+  "external": true,
+  "dataset_profile": {
+    "dataset_id": "birdset_focal8_pcen_stateful_v2",
+    "labels": [
+      "Agelaius_phoeniceus",
+      "Cardinalis_cardinalis",
+      "Certhia_americana",
+      "Corvus_brachyrhynchos",
+      "Setophaga_aestiva",
+      "Setophaga_ruticilla",
+      "Spinus_tristis",
+      "Turdus_migratorius"
+    ],
+    "manifest": "src/dataset_processing/output/PCEN_full_chain_v2/manifest.json",
+    "manifest_sha256": "58b869ca5bfdbe55b54a1164c03b44e65f5f1c4f8060bc0776132f4b7313ce80",
+    "feature_dirs": {
+      "LogMel": "src/dataset_processing/output/PCEN_full_chain_v2/source/LogMel",
+      "PCEN": "src/dataset_processing/output/PCEN_full_chain_v2/source/PCENStateful",
+      "MFCC": "src/dataset_processing/output/PCEN_full_chain_v2/source/MFCC"
+    },
+    "external_dirs": {
+      "LogMel": {
+        "db3v": "src/dataset_processing/output/PCEN_full_chain_v2/db3v/LogMel",
+        "ssw": "src/dataset_processing/output/PCEN_full_chain_v2/ssw/LogMel/test"
+      },
+      "PCEN": {
+        "db3v": "src/dataset_processing/output/PCEN_full_chain_v2/db3v/PCENStateful",
+        "ssw": "src/dataset_processing/output/PCEN_full_chain_v2/ssw/PCENStateful/test"
+      },
+      "MFCC": {
+        "db3v": "src/dataset_processing/output/PCEN_full_chain_v2/db3v/MFCC",
+        "ssw": "src/dataset_processing/output/PCEN_full_chain_v2/ssw/MFCC/test"
+      }
+    },
+    "experiment_output": "exports/fusion_stages_pcen_stateful_v2",
+    "pcen_mode": "recording_stateful",
+    "pcen_context": "source/SSW original recording; DB3V each physical 8-second file",
+    "frontend_specs": {
+      "LogMel": {
+        "kind": "LogMel",
+        "mel_bands": 40,
+        "coefficients": null,
+        "shape": [
+          32,
+          40
+        ],
+        "base_frontend_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2",
+        "revision": 1,
+        "sha256": "2ed11364ec8d1b8db6e03a60773565824be2a20bca4a6f0c4e15b2fcdb9db11d"
+      },
+      "PCEN": {
+        "kind": "PCENStateful",
+        "mel_bands": 40,
+        "coefficients": null,
+        "shape": [
+          32,
+          40
+        ],
+        "base_frontend_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2",
+        "revision": 2,
+        "state_policy": "carry_iir_delay_within_recording",
+        "gap_policy": "process_context_or_reset",
+        "stft_policy": "legacy_window_local_32_frames",
+        "initialization": "librosa_default_zi",
+        "sha256": "5236a2eeb7a611ce36285b724da176283d70bf0fbeb1a99d63bfa3d4e359f689"
+      },
+      "MFCC": {
+        "kind": "MFCC",
+        "mel_bands": 128,
+        "coefficients": 13,
+        "shape": [
+          32,
+          13
+        ],
+        "base_frontend_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2",
+        "revision": 1,
+        "sha256": "f557942771e9f87a5c378ab590d9db685b0dc73fb36cc618914a653ddad14aae"
+      }
+    },
+    "external_role": "previously observed development evaluation"
+  },
+  "dataset_directories": {
+    "LogMel": {
+      "xeno": "C:\\Users\\ENeS\\Desktop\\CODE\\src\\dataset_processing\\output\\PCEN_full_chain_v2\\source\\LogMel",
+      "db3v": "C:\\Users\\ENeS\\Desktop\\CODE\\src\\dataset_processing\\output\\PCEN_full_chain_v2\\db3v\\LogMel",
+      "ssw": "C:\\Users\\ENeS\\Desktop\\CODE\\src\\dataset_processing\\output\\PCEN_full_chain_v2\\ssw\\LogMel\\test"
+    },
+    "PCEN": {
+      "xeno": "C:\\Users\\ENeS\\Desktop\\CODE\\src\\dataset_processing\\output\\PCEN_full_chain_v2\\source\\PCENStateful",
+      "db3v": "C:\\Users\\ENeS\\Desktop\\CODE\\src\\dataset_processing\\output\\PCEN_full_chain_v2\\db3v\\PCENStateful",
+      "ssw": "C:\\Users\\ENeS\\Desktop\\CODE\\src\\dataset_processing\\output\\PCEN_full_chain_v2\\ssw\\PCENStateful\\test"
+    }
+  },
+  "training_dataset_id": "birdset_focal8_pcen_stateful_v2",
+  "training_directories": {
+    "LogMel": "C:\\Users\\ENeS\\Desktop\\CODE\\src\\dataset_processing\\output\\PCEN_full_chain_v2\\source\\LogMel",
+    "PCEN": "C:\\Users\\ENeS\\Desktop\\CODE\\src\\dataset_processing\\output\\PCEN_full_chain_v2\\source\\PCENStateful"
+  },
+  "labels": [
+    "Agelaius_phoeniceus",
+    "Cardinalis_cardinalis",
+    "Certhia_americana",
+    "Corvus_brachyrhynchos",
+    "Setophaga_aestiva",
+    "Setophaga_ruticilla",
+    "Spinus_tristis",
+    "Turdus_migratorius"
+  ],
+  "status": "eight_class_full_source_development",
+  "early_stopping": "source_recording_macro_f1",
+  "source_implementation_sha256": {
+    "run_fusion_stages_8class.py": "97802c6fdc2ea078977bc1f241ebc02a33a8c6f4960c80dd990df196b8862b44",
+    "staged_fusion.py": "e6fd5be58b62ea3fae256a43ff2c9090de73645549dac0467c5a8dc0a583a1a8"
+  },
+  "dataset_sha256": {
+    "xeno": {
+      "train_data.npy": {
+        "LogMel": "cff46f82343676d3ff6f109fcaaac5c0fdab1154be39e453b68ed8b3651ffeb9",
+        "PCEN": "e40742d9c6ba478cac458502582e31a7e6975f3b051ecd8fe58af7303f5f242e"
+      },
+      "validation_data.npy": {
+        "LogMel": "0d2d8f8621e08c523a8e1e5838f14916c11e9a1fcd58b8ad985a1a09399d1681",
+        "PCEN": "e3c5727ef0f95e235ea1f5475480074a1d1fb58cd7a8841a866762983245a1ca"
+      },
+      "train_label.npy": {
+        "LogMel": "984adc7ee711c48a3ab693616a6c2168fd3516419ea70a6c0d52c64f18b950f3",
+        "PCEN": "984adc7ee711c48a3ab693616a6c2168fd3516419ea70a6c0d52c64f18b950f3"
+      },
+      "validation_label.npy": {
+        "LogMel": "6df6d92a3f32b6f63a933fccc6c501f820ef772c324115674fb2dc96dbcb09ac",
+        "PCEN": "6df6d92a3f32b6f63a933fccc6c501f820ef772c324115674fb2dc96dbcb09ac"
+      },
+      "train_recording_index.npy": {
+        "LogMel": "717320663a0254d68360254ad268b0131a65cac35c8ed881d7f087e5393392a6",
+        "PCEN": "717320663a0254d68360254ad268b0131a65cac35c8ed881d7f087e5393392a6"
+      },
+      "validation_recording_index.npy": {
+        "LogMel": "6d2a26aebce4ef5ec6a16f77149ca72bb613f6bd0a38ef613fbaf85f40a7f89a",
+        "PCEN": "6d2a26aebce4ef5ec6a16f77149ca72bb613f6bd0a38ef613fbaf85f40a7f89a"
+      },
+      "train_sample_weight.npy": {
+        "LogMel": "30a117c926d80da749b2f31b939e19aa3ed2555f885ddfdbb51d480248c17bd4",
+        "PCEN": "30a117c926d80da749b2f31b939e19aa3ed2555f885ddfdbb51d480248c17bd4"
+      },
+      "split_manifest.json": {
+        "LogMel": "5cc86262ac7f3baa532c7176c9984add9bdeac64453c9da7f815ad3f14b62f2e",
+        "PCEN": "9132bb37b78885b88cb85885b7999eed63ab1beae58b576fedbb1f4ba644561f"
+      },
+      "label_map.json": {
+        "LogMel": "9a00b7d486793467d4136c8c9cf3e2d11de4d610b2e4b773749f4d31a1947cbf",
+        "PCEN": "9a00b7d486793467d4136c8c9cf3e2d11de4d610b2e4b773749f4d31a1947cbf"
+      }
+    },
+    "db3v": {
+      "region_1_data.npy": {
+        "LogMel": "8e7ba62e728757f16867d256d5cd88ed0825a2c0f6b7ca7fbf8a855ac8e4cd1f",
+        "PCEN": "f74034b41cbda3c9f18470b0cf7a1665096d35c45e33d7aad076c50e9e168173"
+      },
+      "region_1_label.npy": {
+        "LogMel": "2b95b041aa4f11a3ecd8502ccae7abf772b1cde8cbe14600c50f4402f43cbb9d",
+        "PCEN": "2b95b041aa4f11a3ecd8502ccae7abf772b1cde8cbe14600c50f4402f43cbb9d"
+      },
+      "region_2_data.npy": {
+        "LogMel": "732f0705f9bbcb2874ff718ea4178c04ce63dd2375abd52bbf18ff92669a2a7d",
+        "PCEN": "0621a5cbc6b4e114968ba076d65f1fb57efa413d1f4ef4691f410351f9148ec6"
+      },
+      "region_2_label.npy": {
+        "LogMel": "c0de40f192c442a34e1709f5adff2752736652c0db4e70be06ad785d38d6b9e1",
+        "PCEN": "c0de40f192c442a34e1709f5adff2752736652c0db4e70be06ad785d38d6b9e1"
+      },
+      "region_3_data.npy": {
+        "LogMel": "f3ad5bf97ee5c1b9ec4bdcf2821d637b08410fb9b7a0930215789765729c656a",
+        "PCEN": "5af88035a146f5f7fc0b419a3bfd34bdebb1f5fe5bcfc12e626bbbf9fb579b4c"
+      },
+      "region_3_label.npy": {
+        "LogMel": "ff88a8dc5b4ab817a927da11443a725abfc726b015d89c3ea20a4e31da4b6f44",
+        "PCEN": "ff88a8dc5b4ab817a927da11443a725abfc726b015d89c3ea20a4e31da4b6f44"
+      },
+      "manifest.json": {
+        "LogMel": "61d3a3f82694ab062177cff49e9c921f58710dc8cecde3133590120daa3a3c4f",
+        "PCEN": "f00455896b8419755fc0634eee542d14f1a8d030d2bb04d5ceb4ae938a13ce59"
+      },
+      "split_manifest.json": {
+        "LogMel": "b3d222c61e343452023bc1a8bc5c70d6c016f3f1f6450507482b03b892a89038",
+        "PCEN": "b3d222c61e343452023bc1a8bc5c70d6c016f3f1f6450507482b03b892a89038"
+      },
+      "label_map.json": {
+        "LogMel": "c20defff622a5f614f37c05ae4757fa8c9f4950793f2d87950f7bdc0ddc40ca7",
+        "PCEN": "c20defff622a5f614f37c05ae4757fa8c9f4950793f2d87950f7bdc0ddc40ca7"
+      }
+    },
+    "ssw": {
+      "test_data.npy": {
+        "LogMel": "f0eed5927d28ce2605e539a8411eaf04c5b9a8f7d6e09a173779752b02f46fff",
+        "PCEN": "b2ec053931b589191cfb626a293c7e7e8c0f67edd86d83b2f652dec5e6083679"
+      },
+      "test_clip_index.npy": {
+        "LogMel": "de1a1ccb4ecbd74bf14c081ba48f121d3a925ebf48cd4d2a97f641c1b9c634ea",
+        "PCEN": "de1a1ccb4ecbd74bf14c081ba48f121d3a925ebf48cd4d2a97f641c1b9c634ea"
+      },
+      "test_clip_multilabel.npy": {
+        "LogMel": "db44b9f3c67a49039b4e0c631e16761de0e1f0341349a7f223e561b0f8d1a547",
+        "PCEN": "db44b9f3c67a49039b4e0c631e16761de0e1f0341349a7f223e561b0f8d1a547"
+      },
+      "manifest.json": {
+        "LogMel": "8eaba5908352f92a61d89e27960cc947185f59ad85ea7ec9415f57c5028b0929",
+        "PCEN": "f7819b63409f14aaaf4a0dc394ba5d1f2791ffadb681ea14fdb0fa8614fb7b2c"
+      },
+      "label_map.json": {
+        "LogMel": "c20defff622a5f614f37c05ae4757fa8c9f4950793f2d87950f7bdc0ddc40ca7",
+        "PCEN": "c20defff622a5f614f37c05ae4757fa8c9f4950793f2d87950f7bdc0ddc40ca7"
+      }
+    }
+  }
+}

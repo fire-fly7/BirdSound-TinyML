@@ -1,0 +1,97 @@
+{
+  "seed": 42,
+  "epochs": 30,
+  "batch_size": 32,
+  "patience": 8,
+  "labels": [
+    "Agelaius_phoeniceus",
+    "Cardinalis_cardinalis",
+    "Certhia_americana",
+    "Corvus_brachyrhynchos",
+    "Setophaga_aestiva",
+    "Setophaga_ruticilla",
+    "Spinus_tristis",
+    "Turdus_migratorius"
+  ],
+  "source_provenance": {
+    "base_manifest_sha256": "77b06f12ec2a3d4edc4a30344391d4987915abe6bf9957384aa5c8fc5d250ba4",
+    "stateful_manifest_sha256": "a261e2420d891e737323618ec18ecd6d68f6a7e78a59439cf73cc8a1eb3d8423",
+    "feature_specs": {
+      "LogMel": {
+        "kind": "LogMel",
+        "mel_bands": 40,
+        "coefficients": null,
+        "shape": [
+          32,
+          40
+        ],
+        "base_frontend_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2",
+        "revision": 1,
+        "sha256": "2ed11364ec8d1b8db6e03a60773565824be2a20bca4a6f0c4e15b2fcdb9db11d"
+      },
+      "PCEN": {
+        "kind": "PCEN",
+        "mel_bands": 40,
+        "coefficients": null,
+        "shape": [
+          32,
+          40
+        ],
+        "base_frontend_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2",
+        "revision": 1,
+        "sha256": "a8fb58923052fa5eace95284bf493a5ecf011753722a3ce375ee4558a727e87a"
+      },
+      "PCENStateful": {
+        "kind": "PCENStateful",
+        "mel_bands": 40,
+        "coefficients": null,
+        "shape": [
+          32,
+          40
+        ],
+        "base_frontend_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2",
+        "revision": 2,
+        "state_policy": "carry_iir_delay_within_recording",
+        "gap_policy": "process_context_or_reset",
+        "stft_policy": "legacy_window_local_32_frames",
+        "initialization": "librosa_default_zi",
+        "sha256": "5236a2eeb7a611ce36285b724da176283d70bf0fbeb1a99d63bfa3d4e359f689"
+      }
+    }
+  },
+  "features": {
+    "PCENStateful": [
+      "PCENStateful"
+    ],
+    "FusionStateful": [
+      "LogMel",
+      "PCENStateful"
+    ]
+  },
+  "source_hashes": {
+    "source\\LogMel\\train_data.npy": "cff46f82343676d3ff6f109fcaaac5c0fdab1154be39e453b68ed8b3651ffeb9",
+    "source\\LogMel\\train_label.npy": "984adc7ee711c48a3ab693616a6c2168fd3516419ea70a6c0d52c64f18b950f3",
+    "source\\LogMel\\train_recording_index.npy": "717320663a0254d68360254ad268b0131a65cac35c8ed881d7f087e5393392a6",
+    "source\\LogMel\\train_sample_weight.npy": "30a117c926d80da749b2f31b939e19aa3ed2555f885ddfdbb51d480248c17bd4",
+    "source\\LogMel\\validation_data.npy": "0d2d8f8621e08c523a8e1e5838f14916c11e9a1fcd58b8ad985a1a09399d1681",
+    "source\\LogMel\\validation_label.npy": "6df6d92a3f32b6f63a933fccc6c501f820ef772c324115674fb2dc96dbcb09ac",
+    "source\\LogMel\\validation_recording_index.npy": "6d2a26aebce4ef5ec6a16f77149ca72bb613f6bd0a38ef613fbaf85f40a7f89a",
+    "source\\PCEN\\train_data.npy": "7de3653b5b34dfb2979aa5fe34e96e572491933cb3c81474b4d9cee9e47b2aaa",
+    "source\\PCEN\\train_label.npy": "984adc7ee711c48a3ab693616a6c2168fd3516419ea70a6c0d52c64f18b950f3",
+    "source\\PCEN\\train_recording_index.npy": "717320663a0254d68360254ad268b0131a65cac35c8ed881d7f087e5393392a6",
+    "source\\PCEN\\train_sample_weight.npy": "30a117c926d80da749b2f31b939e19aa3ed2555f885ddfdbb51d480248c17bd4",
+    "source\\PCEN\\validation_data.npy": "96a54ec30ca2da60cbcf13fa4440b77ea298cb1234b49155568576353059c7e9",
+    "source\\PCEN\\validation_label.npy": "6df6d92a3f32b6f63a933fccc6c501f820ef772c324115674fb2dc96dbcb09ac",
+    "source\\PCEN\\validation_recording_index.npy": "6d2a26aebce4ef5ec6a16f77149ca72bb613f6bd0a38ef613fbaf85f40a7f89a",
+    "source\\PCENStateful\\train_data.npy": "e40742d9c6ba478cac458502582e31a7e6975f3b051ecd8fe58af7303f5f242e",
+    "source\\PCENStateful\\train_label.npy": "984adc7ee711c48a3ab693616a6c2168fd3516419ea70a6c0d52c64f18b950f3",
+    "source\\PCENStateful\\train_recording_index.npy": "717320663a0254d68360254ad268b0131a65cac35c8ed881d7f087e5393392a6",
+    "source\\PCENStateful\\train_sample_weight.npy": "30a117c926d80da749b2f31b939e19aa3ed2555f885ddfdbb51d480248c17bd4",
+    "source\\PCENStateful\\validation_data.npy": "e3c5727ef0f95e235ea1f5475480074a1d1fb58cd7a8841a866762983245a1ca",
+    "source\\PCENStateful\\validation_label.npy": "6df6d92a3f32b6f63a933fccc6c501f820ef772c324115674fb2dc96dbcb09ac",
+    "source\\PCENStateful\\validation_recording_index.npy": "6d2a26aebce4ef5ec6a16f77149ca72bb613f6bd0a38ef613fbaf85f40a7f89a"
+  },
+  "implementation_sha256": "6ad0274edf1fe4079339bdbb0266c7b86c56cf494c78d19a64b623508c46c1ac",
+  "tensorflow": "2.19.0",
+  "selection": "source recording macro-F1 only; no external access during training"
+}

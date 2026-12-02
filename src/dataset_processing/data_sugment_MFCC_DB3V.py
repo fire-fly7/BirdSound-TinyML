@@ -48,8 +48,13 @@ def main() -> None:
     parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
     parser.add_argument("--xeno-label-map", type=Path, default=XENO_LABEL_MAP_PATH)
     parser.add_argument("--feature", choices=FEATURE_CHOICES, default="mfcc")
+    parser.add_argument('--legacy-reset',action='store_true')
     arguments = parser.parse_args()
+    if arguments.feature=='pcen' and not arguments.legacy_reset:
+        raise ValueError('Use recording-aware sync_pcen_stateful_external.py; historical reset PCEN requires --legacy-reset')
     output_dir = arguments.output_dir
+    if arguments.feature=='pcen' and output_dir.exists():
+        raise FileExistsError('Archived reset-PCEN caches are immutable; use a new versioned output directory')
     label_map: dict[str, int] = json.loads(arguments.xeno_label_map.read_text(encoding="utf-8"))
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "label_map.json").write_text(json.dumps(label_map, indent=2), encoding="utf-8")

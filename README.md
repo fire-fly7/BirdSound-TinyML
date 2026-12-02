@@ -1,6 +1,22 @@
 # BirdSound-TinyML · 鸟声分类训练与部署
 
-面向八类鸟声的 TinyML 实验项目：以 Xeno-canto 训练 DS-CNN，在 DB3V 与 BirdSet SSW 上进行独立评估及小样本适配，并导出严格 INT8 TFLite 模型。
+**迁移与复现（2026-12-02）**：环境安装、数据链接、固定划分恢复及缓存重建见[迁移指南](docs/PORTABILITY.md)。数据集不随Git上传；官方链接和校验见 `reproducibility/dataset_links.json`。当前10 seed研究已完成80个模型、480份公开评估，见[结果表](exports/pcen_multiseed_public_v3/multiseed_summary.csv)；下文“尚未训练”为设计阶段历史记录。
+
+**多 seed 与公开测试扩展（2026-11-16）**：已冻结 10 seed × 8 方法方案（80 个模型，复用 seed 42 的 8 个检查点，新增训练 72 个）；POW/HSN/SNE 共 40,316 个测试片段及 SSW support 10,080 个校准片段的缓存已就绪。尚未启动新增训练或开启新域模型评分；完整 SSW 195,120 段仅清单就绪。见[验证协议](docs/MULTISEED_PUBLIC_VALIDATION_V3.md)。
+
+**旧 PCEN 清理（2026-11-16）**：主入口只保留连续状态版，旧重置实现集中到历史兼容模块，取消隐式旧数据回退；42 份重复缓存合并为只读硬链接，约减少 1.10 GiB 占用。正式对照与结果保持不变，见[清理归档与恢复说明](archives/pcen_reset_cleanup_20261116/README.md)。
+
+**正式实验结果已更新（2026-11-15）**：八类主矩阵共 25 个模型、50 份 FP32/严格 INT8 评估，包含连续/重置 PCEN、五阶段融合和容量对照。完整 benchmark、逐类结果及统一主机时延见[本轮结果](exports/pcen_results_update_v2/RESULTS.md)。源类别先验常量对照也已补齐；当前仍为单 seed 开发评估。
+
+**2026-11-15 PCEN 全链更新**：活动配置默认使用录音内延续状态的 PCEN；单特征、融合、维度、外部评估与量化导出使用成套版本。旧重置对照和历史结果保留。入口、工程验证与固件适配边界见[PCEN 全实验链 v2](docs/PCEN_FULL_CHAIN_V2.md)。
+
+面向八类鸟声的 TinyML 实验项目。主训练集迁移为 BirdSet SSW 焦点训练录音（来自 Xeno-canto），使用 DS-CNN 并导出严格 INT8 TFLite 模型。迁移状态、数据统计和适用边界见[主训练集迁移记录](docs/BIRDSET_PRIMARY_TRAINING_MIGRATION.md)。
+
+默认训练配置由 `configs/datasets/active_training.json` 控制；历史 Xeno 实验和模型保留原版本。DB3V 与 SSW 声景继续用于外部开发评估，已有反复观察的结果不能当作全新确认测试。
+
+发表之后的研究计划见[研究深化方案](docs/POST_PUBLICATION_RESEARCH.md)：以量化后的少样本适应稳定性为主线，结合原型/线性分类头与 MCU 整机资源评估。
+
+实验执行与结果展示统一遵循[实验规范 v1](docs/EXPERIMENT_STANDARD.md)；最新同口径基线、外部泛化与适配对比见[规范化结果台账](src/experiments/Standardized_8class_v1/RESULTS.md)。
 
 配套固件：[BirdSound-STM32](https://github.com/fire-fly7/BirdSound-STM32)。两个仓库以 `main` 为当前开发入口，训练端的 `shared/deployment_contract.json` 是共享配置的权威来源。
 

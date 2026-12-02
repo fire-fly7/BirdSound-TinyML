@@ -1,0 +1,88 @@
+{
+  "protocol_id": "birdsound9_pcen_stateful_v2",
+  "labels": [
+    "Agelaius_phoeniceus",
+    "Cardinalis_cardinalis",
+    "Certhia_americana",
+    "Corvus_brachyrhynchos",
+    "Setophaga_aestiva",
+    "Setophaga_ruticilla",
+    "Spinus_tristis",
+    "Turdus_migratorius",
+    "Other"
+  ],
+  "other_definition": "No occurrence of any of the eight target species in the selected audio windows",
+  "task": "single_label_softmax",
+  "source_manifest": "src/dataset_processing/output/PCEN_full_chain_v2/source/LogMel/split_manifest.json",
+  "annotation_manifest": "exports/birdsound9_pcen_stateful_v2/annotations.jsonl",
+  "output": "exports/birdsound9_pcen_stateful_v2",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "epochs": 30,
+  "batch_size": 32,
+  "patience": 8,
+  "calibration_windows": 256,
+  "selection": "validation_source_recording_macro_f1",
+  "recipes": {
+    "mlp_bn_logmel": {
+      "architecture": "mlp_bn",
+      "features": [
+        "LogMel"
+      ],
+      "standardize": false
+    },
+    "cnn_logmel": {
+      "architecture": "cnn",
+      "features": [
+        "LogMel"
+      ],
+      "standardize": false
+    },
+    "dscnn_logmel": {
+      "architecture": "ds_cnn",
+      "features": [
+        "LogMel"
+      ],
+      "standardize": false
+    },
+    "dscnn_logmel_std": {
+      "architecture": "ds_cnn",
+      "features": [
+        "LogMel"
+      ],
+      "standardize": true
+    },
+    "dscnn_pcen_std": {
+      "architecture": "ds_cnn",
+      "features": [
+        "PCEN"
+      ],
+      "standardize": true
+    },
+    "dscnn_fusion_raw": {
+      "architecture": "ds_cnn",
+      "features": [
+        "LogMel",
+        "PCEN"
+      ],
+      "standardize": false
+    },
+    "dscnn_fusion_std": {
+      "architecture": "ds_cnn",
+      "features": [
+        "LogMel",
+        "PCEN"
+      ],
+      "standardize": true
+    }
+  },
+  "external_role": "previously_observed_development_evaluation",
+  "feature_specs": {
+    "PCEN": {
+      "kind": "PCENStateful"
+    }
+  }
+}

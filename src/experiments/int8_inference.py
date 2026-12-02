@@ -29,6 +29,7 @@ class FeatureInputSpec:
     source_dtype: str = "float32"
     model_dtype: str = "int8"
     channel_dimension: int = 1
+    class_count: int = 8
 
     @classmethod
     def for_feature(cls, feature: str) -> "FeatureInputSpec":
@@ -40,11 +41,15 @@ class FeatureInputSpec:
     def tensor_shape(self) -> tuple[int, int, int]:
         return (*self.feature_shape, self.channel_dimension)
 
+    @property
+    def source_shape(self) -> tuple[int, ...]:
+        return self.feature_shape if self.channel_dimension == 1 else self.tensor_shape
+
     def validate_array(self, array: np.ndarray, source: Path) -> None:
-        if array.ndim != 3 or tuple(array.shape[1:]) != self.feature_shape:
+        if tuple(array.shape[1:]) != self.source_shape:
             raise ValueError(
                 f"{source} has shape {array.shape}; expected "
-                f"(samples, {self.feature_shape[0]}, {self.feature_shape[1]})."
+                f"(samples, {self.source_shape})."
             )
         if array.dtype != np.float32:
             raise ValueError(f"{source} must contain float32 features, got {array.dtype}.")
@@ -53,13 +58,14 @@ class FeatureInputSpec:
         return {
             "feature": self.feature,
             "frontend_contract_sha256": CONTRACT_SHA256,
-            "source_shape": ["batch", *self.feature_shape],
+            "source_shape": ["batch", *self.source_shape],
             "source_dtype": self.source_dtype,
             "model_tensor_shape": ["batch", *self.tensor_shape],
             "model_dtype": self.model_dtype,
             "channel_dimension": self.channel_dimension,
+            "class_count": self.class_count,
             "normalization": (
-                "No additional normalization after feature extraction. Quantize with "
+                "Input must already match the fitted model normalization; consult frontend_runtime. Quantize with "
                 "q=clip(rint_float32(x/input_scale)+input_zero_point,-128,127); nearest-even rounding."
             ),
         }
@@ -87,7 +93,7 @@ def representative_dataset(
         spec.validate_array(data, source)
         for index in _even_indices(len(data), requested):
             yield [
-                np.asarray(data[index : index + 1], dtype=np.float32)[..., np.newaxis]
+                np.asarray(data[index : index + 1], dtype=np.float32).reshape(1, *spec.tensor_shape)
             ]
 
 
@@ -121,8 +127,8 @@ def validate_strict_int8_model(
             f"TFLite input signature {input_signature} does not match "
             f"{spec.feature} {spec.tensor_shape}."
         )
-    if output_detail["shape_signature"][-1] != 8:
-        raise ValueError(f"Expected eight outputs, got {output_detail['shape_signature']}.")
+    if output_detail["shape_signature"][-1] != spec.class_count:
+        raise ValueError(f"Expected {spec.class_count} outputs, got {output_detail['shape_signature']}.")
     dtype_counts = _dtype_counts(interpreter)
     floating = {
         name: count for name, count in dtype_counts.items() if name.startswith("float")
@@ -180,9 +186,10 @@ def convert_strict_int8(
         raise ValueError(
             f"{model_path} expects {model.input_shape[1:]}, not {spec.tensor_shape}."
         )
-    if model.output_shape[-1] != 8:
-        raise ValueError(f"{model_path} does not have eight outputs.")
-    output_activation = model.layers[-1].activation.__name__
+    if model.output_shape[-1] != spec.class_count:
+        raise ValueError(f"{model_path} does not have {spec.class_count} outputs.")
+    activation = getattr(model.layers[-1], "activation", None)
+    output_activation = activation.__name__ if activation is not None else type(model.layers[-1]).__name__
     converter = tf.lite.TFLiteConverter.from_keras_model(model)
     converter.optimizations = [tf.lite.Optimize.DEFAULT]
     converter.representative_dataset = lambda: representative_dataset(
@@ -214,6 +221,10 @@ def convert_strict_int8(
             "tensorflow_version": tf.__version__,
         }
     )
+    from frontend_runtime import load_contract
+    runtime = load_contract(model_path)
+    if runtime is not None:
+        metadata["frontend_runtime"] = runtime
     tf.keras.backend.clear_session()
     return metadata
 
@@ -251,7 +262,7 @@ class StrictInt8Predictor:
 
     def predict(self, features: np.ndarray) -> tuple[np.ndarray, dict[str, Any]]:
         self.spec.validate_array(features, self.model_path)
-        outputs = np.empty((len(features), 8), dtype=np.float32)
+        outputs = np.empty((len(features), self.spec.class_count), dtype=np.float32)
         clipped_low = 0
         clipped_high = 0
         value_count = 0
@@ -263,7 +274,9 @@ class StrictInt8Predictor:
         )
         for start in range(0, len(features), self.batch_size):
             stop = min(start + self.batch_size, len(features))
-            current = np.asarray(features[start:stop], dtype=np.float32)[..., np.newaxis]
+            current = np.asarray(features[start:stop], dtype=np.float32).reshape(
+                stop - start, *self.spec.tensor_shape
+            )
             scaled = np.rint(current / np.float32(self.input_scale)) + self.input_zero_point
             clipped_low += int(np.count_nonzero(scaled < -128))
             clipped_high += int(np.count_nonzero(scaled > 127))

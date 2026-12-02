@@ -262,6 +262,11 @@ def build_bundle(args: argparse.Namespace) -> dict[str, Any]:
     except OSError as exc:
         raise BundleError(f"cannot read model {tflite_path}: {exc}") from exc
     metadata = load_json(metadata_path)
+    runtime=metadata.get('frontend_runtime',{})
+    if any(s.get('kind')=='PCENStateful' for s in runtime.get('feature_specs',[])):
+        raise BundleError('Recording-stateful PCEN requires firmware frontend API v2; legacy firmware bundle export is disabled')
+    if runtime and any(pair != [0.,1.] for pair in runtime.get('normalization',[])):
+        raise BundleError('External model normalization requires firmware integration before legacy bundle export')
     if 'frontend_contract_sha256' not in metadata and CONTRACT_SHA256 != LEGACY_CONTRACT_SHA256:
         raise BundleError('legacy metadata cannot be used with changed frontend parameters; re-export the model')
     if metadata.get('frontend_contract_sha256', CONTRACT_SHA256) != CONTRACT_SHA256:

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "G01",
+    "priority": "P0",
+    "status": "completed",
+    "item": "三前端两精度 DB3V common 同口径基线",
+    "evidence": "baselines/*.json"
+  },
+  {
+    "id": "G02",
+    "priority": "P0",
+    "status": "completed",
+    "item": "LogMel 20-shot 三 seed 适配配对复验及来源 CI",
+    "evidence": "verified_adaptation_deltas.csv"
+  },
+  {
+    "id": "G03",
+    "priority": "P0",
+    "status": "needs_new_independent_data",
+    "item": "DB3V region 2 common 仅 3 条来源且仅 1 类，不能证明八类地区泛化",
+    "evidence": "coverage.json"
+  },
+  {
+    "id": "G04",
+    "priority": "P0",
+    "status": "needs_new_independent_data",
+    "item": "BirdSet common 缺少 Setophaga_ruticilla 正例",
+    "evidence": "src/experiments/BirdSet_common_test_8class/test_protocol.json"
+  },
+  {
+    "id": "G05",
+    "priority": "P1",
+    "status": "requires_new_training",
+    "item": "三前端 baseline 多个独立训练 seed；公平架构对照尚未形成",
+    "evidence": "现有 Feature_comparison_8class 每前端一个模型，不用置信区间替代训练方差"
+  },
+  {
+    "id": "G06",
+    "priority": "P1",
+    "status": "requires_new_split_and_training",
+    "item": "重复 support draw，独立盲测与跨地点/时间复验",
+    "evidence": "现有三 seed 共享外部 support；重新分割已见 test 不能使其成为盲测"
+  },
+  {
+    "id": "G07",
+    "priority": "P1",
+    "status": "requires_hardware_measurement",
+    "item": "新版模型/前端实板一致性、麦克风、峰值 RAM、连续实时性和功耗",
+    "evidence": "历史实板结果和 GIF 回放不替代新模型实测"
+  },
+  {
+    "id": "G08",
+    "priority": "P1",
+    "status": "remaining_rechecks",
+    "item": "其余前端/shot 的适配配对来源置信区间",
+    "evidence": "历史均值/SD 仍可描述，精确身份配对区间需逐模型重新推理"
+  }
+]

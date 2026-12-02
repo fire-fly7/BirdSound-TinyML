@@ -1,0 +1,661 @@
+{
+  "training_dataset_id": "birdset_focal8_v1",
+  "labels": [
+    "Agelaius_phoeniceus",
+    "Cardinalis_cardinalis",
+    "Certhia_americana",
+    "Corvus_brachyrhynchos",
+    "Setophaga_aestiva",
+    "Setophaga_ruticilla",
+    "Spinus_tristis",
+    "Turdus_migratorius"
+  ],
+  "deployment_status": "host validated only; firmware normalization, packing and operator integration not validated",
+  "models": [
+    {
+      "pair": "pcen",
+      "stage": "input",
+      "channel_order": [
+        "LogMel",
+        "PCEN"
+      ],
+      "float_tensor_shape": [
+        1,
+        32,
+        40,
+        2
+      ],
+      "source_dtype": "float32",
+      "normalization": [
+        {
+          "mean": -31.764488508851507,
+          "std": 14.305156862759398
+        },
+        {
+          "mean": 0.7683362993594803,
+          "std": 0.5992369699775327
+        }
+      ],
+      "transform_order": "extract raw features; derive Delta if applicable; normalize each channel; stack; quantize",
+      "delta_parameters": null,
+      "tflite_path": "exports/fusion_stages_birdset8_v1/runs/pcen_input_42/model.int8.tflite",
+      "tflite_sha256": "a5110a8c8ecc0d1a3d3011b569ac8c92bd06fa75f8e991204ea520c72e6076ad",
+      "integer_input_interface": {
+        "dtype": "int8",
+        "shape_signature": [
+          -1,
+          32,
+          40,
+          2
+        ],
+        "scale": 0.0294756181538105,
+        "zero_point": -14
+      },
+      "base_frontend_contract_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2"
+    },
+    {
+      "pair": "pcen",
+      "stage": "block1",
+      "channel_order": [
+        "LogMel",
+        "PCEN"
+      ],
+      "float_tensor_shape": [
+        1,
+        32,
+        40,
+        2
+      ],
+      "source_dtype": "float32",
+      "normalization": [
+        {
+          "mean": -31.764488508851507,
+          "std": 14.305156862759398
+        },
+        {
+          "mean": 0.7683362993594803,
+          "std": 0.5992369699775327
+        }
+      ],
+      "transform_order": "extract raw features; derive Delta if applicable; normalize each channel; stack; quantize",
+      "delta_parameters": null,
+      "tflite_path": "exports/fusion_stages_birdset8_v1/runs/pcen_block1_42/model.int8.tflite",
+      "tflite_sha256": "23516f39ed260e43986394aaa02c714929d078e7a9f1a4c416d85d814bc11f07",
+      "integer_input_interface": {
+        "dtype": "int8",
+        "shape_signature": [
+          -1,
+          32,
+          40,
+          2
+        ],
+        "scale": 0.0294756181538105,
+        "zero_point": -14
+      },
+      "base_frontend_contract_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2"
+    },
+    {
+      "pair": "pcen",
+      "stage": "block2",
+      "channel_order": [
+        "LogMel",
+        "PCEN"
+      ],
+      "float_tensor_shape": [
+        1,
+        32,
+        40,
+        2
+      ],
+      "source_dtype": "float32",
+      "normalization": [
+        {
+          "mean": -31.764488508851507,
+          "std": 14.305156862759398
+        },
+        {
+          "mean": 0.7683362993594803,
+          "std": 0.5992369699775327
+        }
+      ],
+      "transform_order": "extract raw features; derive Delta if applicable; normalize each channel; stack; quantize",
+      "delta_parameters": null,
+      "tflite_path": "exports/fusion_stages_birdset8_v1/runs/pcen_block2_42/model.int8.tflite",
+      "tflite_sha256": "389cf6a6e8524fd3b77218a2135556dd7ec02fa9a33b9311ec02fbb68e703f2a",
+      "integer_input_interface": {
+        "dtype": "int8",
+        "shape_signature": [
+          -1,
+          32,
+          40,
+          2
+        ],
+        "scale": 0.0294756181538105,
+        "zero_point": -14
+      },
+      "base_frontend_contract_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2"
+    },
+    {
+      "pair": "pcen",
+      "stage": "embedding",
+      "channel_order": [
+        "LogMel",
+        "PCEN"
+      ],
+      "float_tensor_shape": [
+        1,
+        32,
+        40,
+        2
+      ],
+      "source_dtype": "float32",
+      "normalization": [
+        {
+          "mean": -31.764488508851507,
+          "std": 14.305156862759398
+        },
+        {
+          "mean": 0.7683362993594803,
+          "std": 0.5992369699775327
+        }
+      ],
+      "transform_order": "extract raw features; derive Delta if applicable; normalize each channel; stack; quantize",
+      "delta_parameters": null,
+      "tflite_path": "exports/fusion_stages_birdset8_v1/runs/pcen_embedding_42/model.int8.tflite",
+      "tflite_sha256": "6585e8404a5fd9c38adbd4b106b48ba4e0f0e3a979f9383be987bf8dbaab6a0c",
+      "integer_input_interface": {
+        "dtype": "int8",
+        "shape_signature": [
+          -1,
+          32,
+          40,
+          2
+        ],
+        "scale": 0.0294756181538105,
+        "zero_point": -14
+      },
+      "base_frontend_contract_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2"
+    },
+    {
+      "pair": "pcen",
+      "stage": "decision",
+      "channel_order": [
+        "LogMel",
+        "PCEN"
+      ],
+      "float_tensor_shape": [
+        1,
+        32,
+        40,
+        2
+      ],
+      "source_dtype": "float32",
+      "normalization": [
+        {
+          "mean": -31.764488508851507,
+          "std": 14.305156862759398
+        },
+        {
+          "mean": 0.7683362993594803,
+          "std": 0.5992369699775327
+        }
+      ],
+      "transform_order": "extract raw features; derive Delta if applicable; normalize each channel; stack; quantize",
+      "delta_parameters": null,
+      "tflite_path": "exports/fusion_stages_birdset8_v1/runs/pcen_decision_42/model.int8.tflite",
+      "tflite_sha256": "5867492a027bf40342e3fed1338aa4571d9c8182fb4222f98bd1c48aa9c21973",
+      "integer_input_interface": {
+        "dtype": "int8",
+        "shape_signature": [
+          -1,
+          32,
+          40,
+          2
+        ],
+        "scale": 0.0294756181538105,
+        "zero_point": -14
+      },
+      "base_frontend_contract_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2"
+    },
+    {
+      "pair": "delta",
+      "stage": "input",
+      "channel_order": [
+        "LogMel",
+        "DeltaLogMel"
+      ],
+      "float_tensor_shape": [
+        1,
+        32,
+        40,
+        2
+      ],
+      "source_dtype": "float32",
+      "normalization": [
+        {
+          "mean": -31.764488508851507,
+          "std": 14.305156862759398
+        },
+        {
+          "mean": 0.04068924285747314,
+          "std": 1.8904533755045767
+        }
+      ],
+      "transform_order": "extract raw features; derive Delta if applicable; normalize each channel; stack; quantize",
+      "delta_parameters": {
+        "window_length": 5,
+        "polyorder": 2,
+        "deriv": 1,
+        "axis": 1,
+        "mode": "nearest"
+      },
+      "tflite_path": "exports/fusion_stages_birdset8_v1/runs/delta_input_42/model.int8.tflite",
+      "tflite_sha256": "724d6e16a503a8369c8d71cd8d0c6c3559bf83a2b4ed0a6d21cb231dd611afc9",
+      "integer_input_interface": {
+        "dtype": "int8",
+        "shape_signature": [
+          -1,
+          32,
+          40,
+          2
+        ],
+        "scale": 0.06943091750144958,
+        "zero_point": -11
+      },
+      "base_frontend_contract_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2"
+    },
+    {
+      "pair": "delta",
+      "stage": "block1",
+      "channel_order": [
+        "LogMel",
+        "DeltaLogMel"
+      ],
+      "float_tensor_shape": [
+        1,
+        32,
+        40,
+        2
+      ],
+      "source_dtype": "float32",
+      "normalization": [
+        {
+          "mean": -31.764488508851507,
+          "std": 14.305156862759398
+        },
+        {
+          "mean": 0.04068924285747314,
+          "std": 1.8904533755045767
+        }
+      ],
+      "transform_order": "extract raw features; derive Delta if applicable; normalize each channel; stack; quantize",
+      "delta_parameters": {
+        "window_length": 5,
+        "polyorder": 2,
+        "deriv": 1,
+        "axis": 1,
+        "mode": "nearest"
+      },
+      "tflite_path": "exports/fusion_stages_birdset8_v1/runs/delta_block1_42/model.int8.tflite",
+      "tflite_sha256": "5026a71ba395442a8e7032bfbe1e8593769e573ce87cedacfbaa456f076cc7b9",
+      "integer_input_interface": {
+        "dtype": "int8",
+        "shape_signature": [
+          -1,
+          32,
+          40,
+          2
+        ],
+        "scale": 0.06943091750144958,
+        "zero_point": -11
+      },
+      "base_frontend_contract_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2"
+    },
+    {
+      "pair": "delta",
+      "stage": "block2",
+      "channel_order": [
+        "LogMel",
+        "DeltaLogMel"
+      ],
+      "float_tensor_shape": [
+        1,
+        32,
+        40,
+        2
+      ],
+      "source_dtype": "float32",
+      "normalization": [
+        {
+          "mean": -31.764488508851507,
+          "std": 14.305156862759398
+        },
+        {
+          "mean": 0.04068924285747314,
+          "std": 1.8904533755045767
+        }
+      ],
+      "transform_order": "extract raw features; derive Delta if applicable; normalize each channel; stack; quantize",
+      "delta_parameters": {
+        "window_length": 5,
+        "polyorder": 2,
+        "deriv": 1,
+        "axis": 1,
+        "mode": "nearest"
+      },
+      "tflite_path": "exports/fusion_stages_birdset8_v1/runs/delta_block2_42/model.int8.tflite",
+      "tflite_sha256": "4010302aaf5af69816167583d3537fc21e021b474633356aa9145eca30d2c310",
+      "integer_input_interface": {
+        "dtype": "int8",
+        "shape_signature": [
+          -1,
+          32,
+          40,
+          2
+        ],
+        "scale": 0.06943091750144958,
+        "zero_point": -11
+      },
+      "base_frontend_contract_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2"
+    },
+    {
+      "pair": "delta",
+      "stage": "embedding",
+      "channel_order": [
+        "LogMel",
+        "DeltaLogMel"
+      ],
+      "float_tensor_shape": [
+        1,
+        32,
+        40,
+        2
+      ],
+      "source_dtype": "float32",
+      "normalization": [
+        {
+          "mean": -31.764488508851507,
+          "std": 14.305156862759398
+        },
+        {
+          "mean": 0.04068924285747314,
+          "std": 1.8904533755045767
+        }
+      ],
+      "transform_order": "extract raw features; derive Delta if applicable; normalize each channel; stack; quantize",
+      "delta_parameters": {
+        "window_length": 5,
+        "polyorder": 2,
+        "deriv": 1,
+        "axis": 1,
+        "mode": "nearest"
+      },
+      "tflite_path": "exports/fusion_stages_birdset8_v1/runs/delta_embedding_42/model.int8.tflite",
+      "tflite_sha256": "3d21c502d3bc3cf92b589daf7a83a07912dadb3807e2490b17d98911c430f5cf",
+      "integer_input_interface": {
+        "dtype": "int8",
+        "shape_signature": [
+          -1,
+          32,
+          40,
+          2
+        ],
+        "scale": 0.06943091750144958,
+        "zero_point": -11
+      },
+      "base_frontend_contract_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2"
+    },
+    {
+      "pair": "delta",
+      "stage": "decision",
+      "channel_order": [
+        "LogMel",
+        "DeltaLogMel"
+      ],
+      "float_tensor_shape": [
+        1,
+        32,
+        40,
+        2
+      ],
+      "source_dtype": "float32",
+      "normalization": [
+        {
+          "mean": -31.764488508851507,
+          "std": 14.305156862759398
+        },
+        {
+          "mean": 0.04068924285747314,
+          "std": 1.8904533755045767
+        }
+      ],
+      "transform_order": "extract raw features; derive Delta if applicable; normalize each channel; stack; quantize",
+      "delta_parameters": {
+        "window_length": 5,
+        "polyorder": 2,
+        "deriv": 1,
+        "axis": 1,
+        "mode": "nearest"
+      },
+      "tflite_path": "exports/fusion_stages_birdset8_v1/runs/delta_decision_42/model.int8.tflite",
+      "tflite_sha256": "40f7f89e4628c7689c00908779a7af1c3545a64e47eddd91b7478cadbaac4d28",
+      "integer_input_interface": {
+        "dtype": "int8",
+        "shape_signature": [
+          -1,
+          32,
+          40,
+          2
+        ],
+        "scale": 0.06943091750144958,
+        "zero_point": -11
+      },
+      "base_frontend_contract_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2"
+    },
+    {
+      "pair": "duplicate",
+      "stage": "input",
+      "channel_order": [
+        "LogMel",
+        "LogMel"
+      ],
+      "float_tensor_shape": [
+        1,
+        32,
+        40,
+        2
+      ],
+      "source_dtype": "float32",
+      "normalization": [
+        {
+          "mean": -31.764488508851507,
+          "std": 14.305156862759398
+        },
+        {
+          "mean": -31.764488508851507,
+          "std": 14.305156862759398
+        }
+      ],
+      "transform_order": "extract raw features; derive Delta if applicable; normalize each channel; stack; quantize",
+      "delta_parameters": null,
+      "tflite_path": "exports/fusion_stages_birdset8_v1/runs/duplicate_input_42/model.int8.tflite",
+      "tflite_sha256": "9d89bde5f0155ec9e333d791ce1331f80578ad06231d0e98dd18d12dfd384267",
+      "integer_input_interface": {
+        "dtype": "int8",
+        "shape_signature": [
+          -1,
+          32,
+          40,
+          2
+        ],
+        "scale": 0.021930938586592674,
+        "zero_point": 26
+      },
+      "base_frontend_contract_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2"
+    },
+    {
+      "pair": "duplicate",
+      "stage": "block1",
+      "channel_order": [
+        "LogMel",
+        "LogMel"
+      ],
+      "float_tensor_shape": [
+        1,
+        32,
+        40,
+        2
+      ],
+      "source_dtype": "float32",
+      "normalization": [
+        {
+          "mean": -31.764488508851507,
+          "std": 14.305156862759398
+        },
+        {
+          "mean": -31.764488508851507,
+          "std": 14.305156862759398
+        }
+      ],
+      "transform_order": "extract raw features; derive Delta if applicable; normalize each channel; stack; quantize",
+      "delta_parameters": null,
+      "tflite_path": "exports/fusion_stages_birdset8_v1/runs/duplicate_block1_42/model.int8.tflite",
+      "tflite_sha256": "e806fb88605f8026fbf5b31508cc3dea743aed87e256ea924f51b3a1c4097c33",
+      "integer_input_interface": {
+        "dtype": "int8",
+        "shape_signature": [
+          -1,
+          32,
+          40,
+          2
+        ],
+        "scale": 0.021930938586592674,
+        "zero_point": 26
+      },
+      "base_frontend_contract_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2"
+    },
+    {
+      "pair": "duplicate",
+      "stage": "block2",
+      "channel_order": [
+        "LogMel",
+        "LogMel"
+      ],
+      "float_tensor_shape": [
+        1,
+        32,
+        40,
+        2
+      ],
+      "source_dtype": "float32",
+      "normalization": [
+        {
+          "mean": -31.764488508851507,
+          "std": 14.305156862759398
+        },
+        {
+          "mean": -31.764488508851507,
+          "std": 14.305156862759398
+        }
+      ],
+      "transform_order": "extract raw features; derive Delta if applicable; normalize each channel; stack; quantize",
+      "delta_parameters": null,
+      "tflite_path": "exports/fusion_stages_birdset8_v1/runs/duplicate_block2_42/model.int8.tflite",
+      "tflite_sha256": "b60f5513b28c6337f697497c451e7d5a30f180d80eea19fa9ca646430d8949ff",
+      "integer_input_interface": {
+        "dtype": "int8",
+        "shape_signature": [
+          -1,
+          32,
+          40,
+          2
+        ],
+        "scale": 0.021930938586592674,
+        "zero_point": 26
+      },
+      "base_frontend_contract_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2"
+    },
+    {
+      "pair": "duplicate",
+      "stage": "embedding",
+      "channel_order": [
+        "LogMel",
+        "LogMel"
+      ],
+      "float_tensor_shape": [
+        1,
+        32,
+        40,
+        2
+      ],
+      "source_dtype": "float32",
+      "normalization": [
+        {
+          "mean": -31.764488508851507,
+          "std": 14.305156862759398
+        },
+        {
+          "mean": -31.764488508851507,
+          "std": 14.305156862759398
+        }
+      ],
+      "transform_order": "extract raw features; derive Delta if applicable; normalize each channel; stack; quantize",
+      "delta_parameters": null,
+      "tflite_path": "exports/fusion_stages_birdset8_v1/runs/duplicate_embedding_42/model.int8.tflite",
+      "tflite_sha256": "de324120990b6c85f70206b3a2841ab98b15778d072b29c976422de542ef64c3",
+      "integer_input_interface": {
+        "dtype": "int8",
+        "shape_signature": [
+          -1,
+          32,
+          40,
+          2
+        ],
+        "scale": 0.021930938586592674,
+        "zero_point": 26
+      },
+      "base_frontend_contract_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2"
+    },
+    {
+      "pair": "duplicate",
+      "stage": "decision",
+      "channel_order": [
+        "LogMel",
+        "LogMel"
+      ],
+      "float_tensor_shape": [
+        1,
+        32,
+        40,
+        2
+      ],
+      "source_dtype": "float32",
+      "normalization": [
+        {
+          "mean": -31.764488508851507,
+          "std": 14.305156862759398
+        },
+        {
+          "mean": -31.764488508851507,
+          "std": 14.305156862759398
+        }
+      ],
+      "transform_order": "extract raw features; derive Delta if applicable; normalize each channel; stack; quantize",
+      "delta_parameters": null,
+      "tflite_path": "exports/fusion_stages_birdset8_v1/runs/duplicate_decision_42/model.int8.tflite",
+      "tflite_sha256": "78b618e97c08061fa667c170138ced4b9e7653025c320138ffe8ad3ba0cba2b7",
+      "integer_input_interface": {
+        "dtype": "int8",
+        "shape_signature": [
+          -1,
+          32,
+          40,
+          2
+        ],
+        "scale": 0.021930938586592674,
+        "zero_point": 26
+      },
+      "base_frontend_contract_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2"
+    }
+  ]
+}

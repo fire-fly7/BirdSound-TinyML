@@ -1,9 +1,19 @@
 # 鸟类鸣声分类项目
 
-本项目仅使用 Xeno-canto 鸟鸣录音训练基准分类器。BirdSet SSW 与 DB3V
-分别作为跨数据集声景泛化和特定地区泛化的独立测试集，并各自提供与测试录音
-隔离的小样本 support 集。当前推荐模型是八类 Xeno-canto Log-Mel DS-CNN；
-两个外部 held-out test 均不参与训练、早停或模型选择。BirdSet grouped
+> **当前正式结果（2026-11-15）**：连续 PCEN 的单特征、五位置融合、重置与重复输入对照已完成，共 50 份 FP32/INT8 评估。含主机时延复测、逐类指标及类别先验对照，见[正式结果更新](../exports/pcen_results_update_v2/RESULTS.md)。源训练集采用 BirdSet focal8；不与下文旧 Xeno 多 seed 结果合并。
+
+> **2026-11-15 当前 PCEN 入口**：默认状态延续版本及配套源/外部缓存已接入实验链；历史重置协议保留。见[全实验链更新](PCEN_FULL_CHAIN_V2.md)。工程验证不替代正式训练，Other 与实板验收边界不变。
+
+> **主训练集迁移（2026-11-14）**：当前八类训练入口改用 BirdSet SSW 焦点训练录音；实际启用状态以 `configs/datasets/active_training.json` 为准。数据划分、校验和新旧结果边界见[迁移记录](BIRDSET_PRIMARY_TRAINING_MIGRATION.md)。下文 Xeno 训练及旧指标为历史协议；Other 暂缓。
+
+> **后续研究入口（2026-10-23）**：发表阶段已结束。下一阶段围绕“量化后仍有效的低成本域适应”推进，具体假设、实验协议、系统指标和六周安排见 [研究深化方案](POST_PUBLICATION_RESEARCH.md)。下文保留既有实验记录；新增路线不代表已完成新训练或实板验证。
+
+> **实验规范与补算（2026-10-23）**：[实验规范 v1](EXPERIMENT_STANDARD.md)统一 baseline、外部分区与对比规则。[规范化结果](../src/experiments/Standardized_8class_v1/RESULTS.md)新增当前 DB3V common 三前端 FP32/INT8 零样本基线与 LogMel 20-shot 三 seed 适配复验。该组 INT8 零样本为 67.93%，适配为 67.73%±0.59%，尚不能证明目标域收益。下文历史“推荐适配链路”只表示预选适配候选，不表示优于同口径零样本。DB3V region 2 和 BirdSet 缺类等限制详见规范。
+
+历史版本使用 Xeno-canto 鸟鸣录音训练基准分类器。BirdSet SSW 声景与 DB3V
+分别用于声景泛化和特定地区泛化评估，并各自提供与评估录音
+隔离的小样本 support 集。历史模型包括八类 Xeno-canto Log-Mel DS-CNN；
+既有外部结果已被开发过程反复观察，应按开发评估解释。BirdSet grouped
 5/10/20-shot 多标签适配和 DB3V 5/10/20-shot 单标签适配均已完成。
 
 ## 当前八类配置

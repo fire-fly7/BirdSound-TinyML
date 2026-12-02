@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -110,7 +111,8 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument("--tflite-output", type=Path)
     parser.add_argument("--header-output-dir", type=Path, default=MODEL_DIR)
     parser.add_argument("--quantization", choices=("dynamic", "int8"), default="int8")
-    parser.add_argument("--representative-data", type=Path, default=DATASET_DIR / "train_data.npy")
+    parser.add_argument("--representative-data", type=Path)
+    parser.add_argument("--dataset-profile", default=None)
     parser.add_argument("--representative-samples", type=int, default=256)
     parser.add_argument(
         "--feature",
@@ -153,17 +155,34 @@ def main() -> None:
                     "strict-INT8 model."
                 )
             spec = FeatureInputSpec.for_feature(feature)
-            metadata = convert_strict_int8(
-                model_path,
-                tflite_path,
-                spec,
-                [arguments.representative_data],
-                arguments.representative_samples,
-            )
+            from training_dataset_registry import load_profile,feature_dir
+            from frontend_runtime import load_contract
+            profile=load_profile(arguments.dataset_profile)
+            runtime=load_contract(model_path)
+            if feature=="PCEN" and runtime is None:
+                raise ValueError("PCEN conversion requires model.frontend.json to identify reset/stateful semantics")
+            if runtime and runtime['channels']!=[feature]:raise ValueError("Model frontend differs from --feature")
+            data_path=arguments.representative_data or feature_dir(feature,profile)/'train_data.npy'
+            if runtime and feature=="PCEN":
+                expected='PCENStateful' if profile.get('pcen_mode')=='recording_stateful' else 'PCEN'
+                if runtime['feature_specs'][0]['kind']!=expected:
+                    raise ValueError('Select the dataset profile matching the checkpoint PCEN state mode')
+            raw=np.load(data_path,mmap_mode='r')
+            indices=np.linspace(0,len(raw)-1,min(arguments.representative_samples,len(raw)),dtype=int)
+            norm=runtime['normalization'][0] if runtime else [0.,1.]
+            calibration=((np.asarray(raw[indices])-norm[0])/norm[1]).astype(np.float32)
+            with tempfile.TemporaryDirectory() as temporary:
+                calibrated=Path(temporary)/'model_input.npy';np.save(calibrated,calibration)
+                metadata=convert_strict_int8(model_path,tflite_path,spec,[calibrated],arguments.representative_samples)
+            metadata['representative_sources']=[str(data_path)]
+            metadata['calibration_normalization']=norm
             metadata_path = (tflite_path.with_name(tflite_path.name.removesuffix(".int8.tflite") + ".int8_metadata.json") if tflite_path.name.endswith(".int8.tflite") else tflite_path.with_suffix(".int8_metadata.json"))
             write_metadata(metadata_path, metadata)
             print(f"Strict INT8 metadata saved to: {metadata_path}")
         else:
+            if arguments.representative_data is None:
+                from training_dataset_registry import feature_dir
+                arguments.representative_data=feature_dir(arguments.feature or 'MFCC')/'train_data.npy'
             convert_to_tflite(
                 model,
                 tflite_path,

@@ -58,6 +58,7 @@ RECORDING_PATTERN = re.compile(r"^(.*)_\d+_\d+\.ogg$")
 
 def arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--legacy-reset',action='store_true',help='Acknowledge this frozen adaptation protocol uses reset PCEN and historical base models')
     parser.add_argument("--features", nargs="+", choices=FEATURES, default=list(FEATURES))
     parser.add_argument("--shots", nargs="+", type=int, choices=SHOTS, default=list(SHOTS))
     parser.add_argument(
@@ -605,6 +606,8 @@ def summarize(
 
 def main() -> None:
     args = arguments()
+    if 'PCEN' in args.features and not args.summarize_only and not args.legacy_reset:
+        raise ValueError('Historical few-shot protocol requires --legacy-reset; current stateful source/support/test caches must use matching retrained base models')
     args.output_dir = args.output_dir.resolve()
     if args.epochs < 1 or args.patience < 1 or args.batch_size < 1:
         raise ValueError("Epoch, patience and batch-size values must be positive.")

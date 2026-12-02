@@ -1,0 +1,44 @@
+{
+  "protocol_id": "standardized_8class_v1",
+  "date": "2026-10-23",
+  "training_database": "Xeno-canto",
+  "training_recordings": 1920,
+  "validation_recordings": 480,
+  "baseline_architecture": "DS_CNN_Model",
+  "primary_feature": "LogMel",
+  "primary_selection_rule": "Xeno source-grouped validation only; never external query",
+  "label_contract": "shared/deployment_contract.json",
+  "features": [
+    "MFCC",
+    "LogMel",
+    "PCEN"
+  ],
+  "external_partitions": [
+    "db3v_full_1363_sources",
+    "db3v_common_source_grouped_20shot_heldout",
+    "common_20shot_heldout_197_recordings"
+  ],
+  "result_key": [
+    "chain_id",
+    "precision",
+    "dataset",
+    "split_id",
+    "metric",
+    "evidence"
+  ],
+  "score_units": "fraction_0_1",
+  "display_units": "percent",
+  "difference_units": "percentage_points",
+  "pairing_requirements": [
+    "sample_identity_sha256",
+    "dataset_hashes",
+    "precision",
+    "feature",
+    "metric",
+    "aggregation",
+    "label_coverage",
+    "runtime"
+  ],
+  "historical_inference_status": "report-only unless explicitly rechecked",
+  "scope": "Desktop experiment normalization; no claims of new training or hardware completion"
+}

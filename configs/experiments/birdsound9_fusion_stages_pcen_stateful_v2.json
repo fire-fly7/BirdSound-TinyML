@@ -1,0 +1,190 @@
+{
+  "protocol_id": "birdsound9_fusion_stages_pcen_stateful_v2",
+  "labels": [
+    "Agelaius_phoeniceus",
+    "Cardinalis_cardinalis",
+    "Certhia_americana",
+    "Corvus_brachyrhynchos",
+    "Setophaga_aestiva",
+    "Setophaga_ruticilla",
+    "Spinus_tristis",
+    "Turdus_migratorius",
+    "Other"
+  ],
+  "other_definition": "No occurrence of any of the eight target species in the selected audio windows",
+  "task": "single_label_softmax",
+  "source_manifest": "src/dataset_processing/output/PCEN_full_chain_v2/source/LogMel/split_manifest.json",
+  "annotation_manifest": "exports/birdsound9_fusion_stages_pcen_stateful_v2/annotations.jsonl",
+  "output": "exports/birdsound9_fusion_stages_pcen_stateful_v2",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "epochs": 30,
+  "batch_size": 32,
+  "patience": 8,
+  "calibration_windows": 256,
+  "selection": "validation_source_recording_macro_f1",
+  "recipes": {
+    "logmel_pcen_input": {
+      "architecture": "staged_fusion",
+      "features": [
+        "LogMel40",
+        "PCEN40"
+      ],
+      "standardize": true,
+      "fusion_stage": "input"
+    },
+    "logmel_pcen_block1": {
+      "architecture": "staged_fusion",
+      "features": [
+        "LogMel40",
+        "PCEN40"
+      ],
+      "standardize": true,
+      "fusion_stage": "block1"
+    },
+    "logmel_pcen_block2": {
+      "architecture": "staged_fusion",
+      "features": [
+        "LogMel40",
+        "PCEN40"
+      ],
+      "standardize": true,
+      "fusion_stage": "block2"
+    },
+    "logmel_pcen_embedding": {
+      "architecture": "staged_fusion",
+      "features": [
+        "LogMel40",
+        "PCEN40"
+      ],
+      "standardize": true,
+      "fusion_stage": "embedding"
+    },
+    "logmel_pcen_decision": {
+      "architecture": "staged_fusion",
+      "features": [
+        "LogMel40",
+        "PCEN40"
+      ],
+      "standardize": true,
+      "fusion_stage": "decision"
+    },
+    "logmel_delta_input": {
+      "architecture": "staged_fusion",
+      "features": [
+        "LogMel40",
+        "DeltaLogMel40"
+      ],
+      "standardize": true,
+      "fusion_stage": "input"
+    },
+    "logmel_delta_block1": {
+      "architecture": "staged_fusion",
+      "features": [
+        "LogMel40",
+        "DeltaLogMel40"
+      ],
+      "standardize": true,
+      "fusion_stage": "block1"
+    },
+    "logmel_delta_block2": {
+      "architecture": "staged_fusion",
+      "features": [
+        "LogMel40",
+        "DeltaLogMel40"
+      ],
+      "standardize": true,
+      "fusion_stage": "block2"
+    },
+    "logmel_delta_embedding": {
+      "architecture": "staged_fusion",
+      "features": [
+        "LogMel40",
+        "DeltaLogMel40"
+      ],
+      "standardize": true,
+      "fusion_stage": "embedding"
+    },
+    "logmel_delta_decision": {
+      "architecture": "staged_fusion",
+      "features": [
+        "LogMel40",
+        "DeltaLogMel40"
+      ],
+      "standardize": true,
+      "fusion_stage": "decision"
+    },
+    "duplicate_control_input": {
+      "architecture": "staged_fusion",
+      "features": [
+        "LogMel40",
+        "LogMel40"
+      ],
+      "standardize": true,
+      "fusion_stage": "input"
+    },
+    "duplicate_control_block1": {
+      "architecture": "staged_fusion",
+      "features": [
+        "LogMel40",
+        "LogMel40"
+      ],
+      "standardize": true,
+      "fusion_stage": "block1"
+    },
+    "duplicate_control_block2": {
+      "architecture": "staged_fusion",
+      "features": [
+        "LogMel40",
+        "LogMel40"
+      ],
+      "standardize": true,
+      "fusion_stage": "block2"
+    },
+    "duplicate_control_embedding": {
+      "architecture": "staged_fusion",
+      "features": [
+        "LogMel40",
+        "LogMel40"
+      ],
+      "standardize": true,
+      "fusion_stage": "embedding"
+    },
+    "duplicate_control_decision": {
+      "architecture": "staged_fusion",
+      "features": [
+        "LogMel40",
+        "LogMel40"
+      ],
+      "standardize": true,
+      "fusion_stage": "decision"
+    }
+  },
+  "external_role": "previously_observed_development_evaluation",
+  "required_splits": [
+    "train",
+    "validation",
+    "test"
+  ],
+  "source_validation_test_split": true,
+  "require_review_evidence": true,
+  "class_balance": true,
+  "test_role": "previously_observed_source_holdout",
+  "feature_specs": {
+    "LogMel40": {
+      "kind": "LogMel",
+      "mel_bands": 40
+    },
+    "PCEN40": {
+      "kind": "PCENStateful",
+      "mel_bands": 40
+    },
+    "DeltaLogMel40": {
+      "kind": "DeltaLogMel",
+      "mel_bands": 40
+    }
+  }
+}

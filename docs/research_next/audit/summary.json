@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "kind": "derived_existing_report_audit_not_new_experiment",
+  "model_counts": {
+    "zero_shot": 3,
+    "db3v_adapted": 27,
+    "birdset_adapted": 27
+  },
+  "source_reports": [
+    {
+      "path": "src/experiments/ZeroShot_strict_INT8_quantization_8class/summary.csv",
+      "sha256": "5da61c29c42beb1da8f6d1f578da16c76867f8f51c22dcae6b1a46f684215f93"
+    },
+    {
+      "path": "src/experiments/DB3V_strict_INT8_quantization_8class/summary.csv",
+      "sha256": "b2f39f069fbc9e9f31a0a4964b7e3955a92f1e410fd601b91c4ac9bbe641af9e"
+    },
+    {
+      "path": "src/experiments/BirdSet_strict_INT8_quantization_8class/summary.csv",
+      "sha256": "c5a0ea167e7c11bf258e7c3df474caf394ff1b524500896e66b3fa99007e2eae"
+    }
+  ],
+  "scopes": {
+    "zero_shot": [
+      [
+        "full_10658_recordings",
+        "original_source_recording",
+        "common_20shot_heldout_197_recordings"
+      ]
+    ],
+    "db3v_adapted": [
+      [
+        "common_source_grouped_20shot_heldout",
+        "original_source_recording",
+        "common_20shot_heldout_197_recordings"
+      ]
+    ],
+    "birdset_adapted": [
+      [
+        "full_10658_recordings",
+        "original_source_recording",
+        "common_20shot_heldout_197_recordings"
+      ]
+    ]
+  },
+  "comparison_guard": "Only same-model FP32/INT8 pairs. Do not subtract adapted held-out DB3V from full-set zero-shot DB3V.",
+  "statistical_guard": "Group means describe selected models across shots/policies/seeds; they are not confidence intervals or independent replications.",
+  "diagnostic_guard": "Low input saturation does not exclude internal activation, BN folding or weight quantization errors.",
+  "group_statistics": [
+    {
+      "family": "birdset_adapted",
+      "feature": "LogMel",
+      "metric": "birdset_singleton_macro_f1",
+      "n": 9,
+      "mean_delta_pp": 0.6693451266018405,
+      "min_delta_pp": -1.6742530780770537,
+      "max_delta_pp": 1.9578119578187738,
+      "negative_delta_models": 2
+    },
+    {
+      "family": "birdset_adapted",
+      "feature": "LogMel",
+      "metric": "birdset_top1",
+      "n": 9,
+      "mean_delta_pp": 1.7136600054749527,
+      "min_delta_pp": -2.244730358609362,
+      "max_delta_pp": 4.5332603339720805,
+      "negative_delta_models": 3
+    },
+    {
+      "family": "birdset_adapted",
+      "feature": "LogMel",
+      "metric": "db3v_macro_f1",
+      "n": 9,
+      "mean_delta_pp": -1.3833858798220102,
+      "min_delta_pp": -2.4010437897120984,
+      "max_delta_pp": -0.07450723908848378,
+      "negative_delta_models": 9
+    },
+    {
+      "family": "birdset_adapted",
+      "feature": "LogMel",
+      "metric": "xeno_macro_f1",
+      "n": 9,
+      "mean_delta_pp": -2.284769064173537,
+      "min_delta_pp": -5.47487992833231,
+      "max_delta_pp": 0.6199794584092033,
+      "negative_delta_models": 8
+    },
+    {
+      "family": "birdset_adapted",
+      "feature": "MFCC",
+      "metric": "birdset_singleton_macro_f1",
+      "n": 9,
+      "mean_delta_pp": 1.2441327113375313,
+      "min_delta_pp": -0.05474533194037845,
+      "max_delta_pp": 2.003175030991791,
+      "negative_delta_models": 1
+    },
+    {
+      "family": "birdset_adapted",
+      "feature": "MFCC",
+      "metric": "birdset_top1",
+      "n": 9,
+      "mean_delta_pp": 0.3795966785290622,
+      "min_delta_pp": -0.9416917601970998,
+      "max_delta_pp": 1.8067341910758261,
+      "negative_delta_models": 4
+    },
+    {
+      "family": "birdset_adapted",
+      "feature": "MFCC",
+      "metric": "db3v_macro_f1",
+      "n": 9,
+      "mean_delta_pp": 0.09812086066058755,
+      "min_delta_pp": -0.8324471546740875,
+      "max_delta_pp": 0.6532787499741954,
+      "negative_delta_models": 3
+    },
+    {
+      "family": "birdset_adapted",
+      "feature": "MFCC",
+      "metric": "xeno_macro_f1",
+      "n": 9,
+      "mean_delta_pp": -0.30707041778460265,
+      "min_delta_pp": -2.0017636227447344,
+      "max_delta_pp": 1.705035819401457,
+      "negative_delta_models": 7
+    },
+    {
+      "family": "birdset_adapted",
+      "feature": "PCEN",
+      "metric": "birdset_singleton_macro_f1",
+      "n": 9,
+      "mean_delta_pp": -21.940564105310457,
+      "min_delta_pp": -25.642201983780115,
+      "max_delta_pp": -19.06443988274515,
+      "negative_delta_models": 9
+    },
+    {
+      "family": "birdset_adapted",
+      "feature": "PCEN",
+      "metric": "birdset_top1",
+      "n": 9,
+      "mean_delta_pp": -14.81704535085318,
+      "min_delta_pp": -19.25540651519299,
+      "max_delta_pp": -9.942513003011225,
+      "negative_delta_models": 9
+    },
+    {
+      "family": "birdset_adapted",
+      "feature": "PCEN",
+      "metric": "db3v_macro_f1",
+      "n": 9,
+      "mean_delta_pp": -46.94881682049065,
+      "min_delta_pp": -48.593379607349526,
+      "max_delta_pp": -45.48881994786479,
+      "negative_delta_models": 9
+    },
+    {
+      "family": "birdset_adapted",
+      "feature": "PCEN",
+      "metric": "xeno_macro_f1",
+      "n": 9,
+      "mean_delta_pp": -38.00656628313453,
+      "min_delta_pp": -42.18124278746052,
+      "max_delta_pp": -35.503409678923745,
+      "negative_delta_models": 9
+    },
+    {
+      "family": "db3v_adapted",
+      "feature": "LogMel",
+      "metric": "birdset_singleton_macro_f1",
+      "n": 9,
+      "mean_delta_pp": 1.4089476229469562,
+      "min_delta_pp": -1.3427995732459257,
+      "max_delta_pp": 3.5362668021418826,
+      "negative_delta_models": 3
+    },
+    {
+      "family": "db3v_adapted",
+      "feature": "LogMel",
+      "metric": "birdset_top1",
+      "n": 9,
+      "mean_delta_pp": 3.3269458892234693,
+      "min_delta_pp": 1.4618122091431707,
+      "max_delta_pp": 5.36545305228579,
+      "negative_delta_models": 0
+    },
+    {
+      "family": "db3v_adapted",
+      "feature": "LogMel",
+      "metric": "db3v_macro_f1",
+      "n": 9,
+      "mean_delta_pp": -1.9971365989343755,
+      "min_delta_pp": -3.753541439105479,
+      "max_delta_pp": 0.23243342578127546,
+      "negative_delta_models": 8
+    },
+    {
+      "family": "db3v_adapted",
+      "feature": "LogMel",
+      "metric": "xeno_macro_f1",
+      "n": 9,
+      "mean_delta_pp": -3.0785048276905425,
+      "min_delta_pp": -6.665495299445001,
+      "max_delta_pp": -0.07743845994363507,
+      "negative_delta_models": 9
+    },
+    {
+      "family": "db3v_adapted",
+      "feature": "MFCC",
+      "metric": "birdset_singleton_macro_f1",
+      "n": 9,
+      "mean_delta_pp": 0.6245864558496407,
+      "min_delta_pp": -0.1334467406004486,
+      "max_delta_pp": 1.6110387279547098,
+      "negative_delta_models": 2
+    },
+    {
+      "family": "db3v_adapted",
+      "feature": "MFCC",
+      "metric": "birdset_top1",
+      "n": 9,
+      "mean_delta_pp": 0.6928856039176324,
+      "min_delta_pp": -0.1642485628250756,
+      "max_delta_pp": 2.3980290172460976,
+      "negative_delta_models": 1
+    },
+    {
+      "family": "db3v_adapted",
+      "feature": "MFCC",
+      "metric": "db3v_macro_f1",
+      "n": 9,
+      "mean_delta_pp": -0.7548149529581308,
+      "min_delta_pp": -1.9686048112093402,
+      "max_delta_pp": -0.06104144697871572,
+      "negative_delta_models": 9
+    },
+    {
+      "family": "db3v_adapted",
+      "feature": "MFCC",
+      "metric": "xeno_macro_f1",
+      "n": 9,
+      "mean_delta_pp": -0.8251785638028055,
+      "min_delta_pp": -3.140901196995399,
+      "max_delta_pp": 0.5071763998191925,
+      "negative_delta_models": 6
+    },
+    {
+      "family": "db3v_adapted",
+      "feature": "PCEN",
+      "metric": "birdset_singleton_macro_f1",
+      "n": 9,
+      "mean_delta_pp": -0.6765438282502039,
+      "min_delta_pp": -6.327124499977919,
+      "max_delta_pp": 4.967675127041671,
+      "negative_delta_models": 5
+    },
+    {
+      "family": "db3v_adapted",
+      "feature": "PCEN",
+      "metric": "birdset_top1",
+      "n": 9,
+      "mean_delta_pp": 11.552757246707424,
+      "min_delta_pp": 5.026006022447305,
+      "max_delta_pp": 18.713386257870248,
+      "negative_delta_models": 0
+    },
+    {
+      "family": "db3v_adapted",
+      "feature": "PCEN",
+      "metric": "db3v_macro_f1",
+      "n": 9,
+      "mean_delta_pp": -25.317447927002533,
+      "min_delta_pp": -44.1961153987813,
+      "max_delta_pp": -15.79046919925824,
+      "negative_delta_models": 9
+    },
+    {
+      "family": "db3v_adapted",
+      "feature": "PCEN",
+      "metric": "xeno_macro_f1",
+      "n": 9,
+      "mean_delta_pp": -29.852653968390108,
+      "min_delta_pp": -38.44555284505771,
+      "max_delta_pp": -24.65502763829079,
+      "negative_delta_models": 9
+    },
+    {
+      "family": "zero_shot",
+      "feature": "LogMel",
+      "metric": "birdset_singleton_macro_f1",
+      "n": 1,
+      "mean_delta_pp": 0.3444379241831594,
+      "min_delta_pp": 0.3444379241831594,
+      "max_delta_pp": 0.3444379241831594,
+      "negative_delta_models": 0
+    },
+    {
+      "family": "zero_shot",
+      "feature": "LogMel",
+      "metric": "birdset_top1",
+      "n": 1,
+      "mean_delta_pp": 0.6350944429236255,
+      "min_delta_pp": 0.6350944429236255,
+      "max_delta_pp": 0.6350944429236255,
+      "negative_delta_models": 0
+    },
+    {
+      "family": "zero_shot",
+      "feature": "LogMel",
+      "metric": "db3v_macro_f1",
+      "n": 1,
+      "mean_delta_pp": -2.821378729040691,
+      "min_delta_pp": -2.821378729040691,
+      "max_delta_pp": -2.821378729040691,
+      "negative_delta_models": 1
+    },
+    {
+      "family": "zero_shot",
+      "feature": "LogMel",
+      "metric": "xeno_macro_f1",
+      "n": 1,
+      "mean_delta_pp": -4.551546573327469,
+      "min_delta_pp": -4.551546573327469,
+      "max_delta_pp": -4.551546573327469,
+      "negative_delta_models": 1
+    },
+    {
+      "family": "zero_shot",
+      "feature": "MFCC",
+      "metric": "birdset_singleton_macro_f1",
+      "n": 1,
+      "mean_delta_pp": -0.33670324691866815,
+      "min_delta_pp": -0.33670324691866815,
+      "max_delta_pp": -0.33670324691866815,
+      "negative_delta_models": 1
+    },
+    {
+      "family": "zero_shot",
+      "feature": "MFCC",
+      "metric": "birdset_top1",
+      "n": 1,
+      "mean_delta_pp": -1.6260607719682434,
+      "min_delta_pp": -1.6260607719682434,
+      "max_delta_pp": -1.6260607719682434,
+      "negative_delta_models": 1
+    },
+    {
+      "family": "zero_shot",
+      "feature": "MFCC",
+      "metric": "db3v_macro_f1",
+      "n": 1,
+      "mean_delta_pp": 1.1967515882118196,
+      "min_delta_pp": 1.1967515882118196,
+      "max_delta_pp": 1.1967515882118196,
+      "negative_delta_models": 0
+    },
+    {
+      "family": "zero_shot",
+      "feature": "MFCC",
+      "metric": "xeno_macro_f1",
+      "n": 1,
+      "mean_delta_pp": -0.851617162338969,
+      "min_delta_pp": -0.851617162338969,
+      "max_delta_pp": -0.851617162338969,
+      "negative_delta_models": 1
+    },
+    {
+      "family": "zero_shot",
+      "feature": "PCEN",
+      "metric": "birdset_singleton_macro_f1",
+      "n": 1,
+      "mean_delta_pp": 1.158000697791174,
+      "min_delta_pp": 1.158000697791174,
+      "max_delta_pp": 1.158000697791174,
+      "negative_delta_models": 0
+    },
+    {
+      "family": "zero_shot",
+      "feature": "PCEN",
+      "metric": "birdset_top1",
+      "n": 1,
+      "mean_delta_pp": 1.8724336162058597,
+      "min_delta_pp": 1.8724336162058597,
+      "max_delta_pp": 1.8724336162058597,
+      "negative_delta_models": 0
+    },
+    {
+      "family": "zero_shot",
+      "feature": "PCEN",
+      "metric": "db3v_macro_f1",
+      "n": 1,
+      "mean_delta_pp": -12.666457244905638,
+      "min_delta_pp": -12.666457244905638,
+      "max_delta_pp": -12.666457244905638,
+      "negative_delta_models": 1
+    },
+    {
+      "family": "zero_shot",
+      "feature": "PCEN",
+      "metric": "xeno_macro_f1",
+      "n": 1,
+      "mean_delta_pp": -17.61572624763556,
+      "min_delta_pp": -17.61572624763556,
+      "max_delta_pp": -17.61572624763556,
+      "negative_delta_models": 1
+    }
+  ]
+}

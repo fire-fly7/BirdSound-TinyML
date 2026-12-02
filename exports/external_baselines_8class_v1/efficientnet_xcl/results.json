@@ -1,0 +1,245 @@
+{
+  "protocol": {
+    "model": "DBD-research-group/EfficientNet-B1-BirdSet-XCL",
+    "revision": "2db0607ef5c950f7d1a679663c0f4b89d029db6a",
+    "frontend_revision": "86a0777cae76f26d278391e63a6ae4da1bdec772",
+    "audio_revision": "806ed2cda4ddcbe6efa194ccafff930aa0e557ce",
+    "sample_identity": "1f3a5982558abd0e7dbfe34556410719971b24ac60d29be0166226c892ec056e",
+    "label_codes": [
+      "rewbla",
+      "norcar",
+      "brncre",
+      "amecro",
+      "yelwar",
+      "amered",
+      "amegfi",
+      "amerob"
+    ],
+    "class_indices": [
+      8041,
+      6956,
+      7206,
+      9550,
+      6417,
+      6407,
+      6114,
+      7807
+    ],
+    "checkpoint_sha256": "05a0143c2e8ad65c74d95afc961185730ccc04c85f17c83657744a98edf71eeb",
+    "model_config_sha256": "ff11fbdbf61aa7b757a57e6e0cfdc048fc4ccfe540bd1f0e9117cea07a5af14c",
+    "script_sha256": "cf4898e48e6d36ed7c44c66ff24fc0ac9e96108b976a58948bd374044a9317e4",
+    "frontend": {
+      "sample_rate": 32000,
+      "samples": 160000,
+      "fft": 2048,
+      "hop": 256,
+      "mels": 256,
+      "top_db": 80,
+      "mean": -4.268,
+      "std": 4.569
+    },
+    "torch": "2.7.1+cpu",
+    "torchaudio": "2.7.1+cpu",
+    "transformers": "4.52.4",
+    "threads": 2,
+    "batch": 8,
+    "overlap_status": "Pretraining recording-level overlap not verified"
+  },
+  "sample_specification": {
+    "protocol_id": "birdset_ssw_common_20shot_heldout_v1",
+    "scope": "common_20shot_heldout_197_recordings",
+    "dataset": "BirdSet SSW test_5s",
+    "source_split": "SSW test_5s shards 1-4",
+    "partition_rule": "Seed-42 grouped 20-shot support recordings are excluded. The nested 5-shot and 10-shot supports are therefore excluded too.",
+    "split_unit": "original long recording",
+    "split_seed": 42,
+    "maximum_support_scale_excluded": 20,
+    "recordings": 197,
+    "clips_5s": 18265,
+    "slices_1s": 91325,
+    "slices_per_clip": 5,
+    "sample_rate_hz": 16000,
+    "feature_type": "logmel",
+    "feature_shape": [
+      32,
+      40
+    ],
+    "classes": 8,
+    "globally_singleton_clips": 9626,
+    "sample_identity_sha256": "1f3a5982558abd0e7dbfe34556410719971b24ac60d29be0166226c892ec056e",
+    "dataset_dir": "src\\dataset_processing\\output\\LogMel_BirdSet_external_split_20shot_8class\\test",
+    "known_limitation": "Setophaga_ruticilla has only two target clips in the complete filtered SSW set; both belong to an excluded support recording, so this held-out partition has no positive clip for that class.",
+    "support_test_recording_overlap": 0
+  },
+  "model_parameters": 18984424,
+  "checkpoint_bytes": 76252648,
+  "shards": [
+    {
+      "shard": 1,
+      "clips": 3023,
+      "sha256": "ab6067fa641965807467388085f75e734f1764ff132ee7086575080ee985a8f2",
+      "seconds": 1243.3070314999204
+    },
+    {
+      "shard": 2,
+      "clips": 3833,
+      "sha256": "50ecab5290283a26e01b72e05098f5d886d54ff1e8da845bf1baa0e224045c60",
+      "seconds": 1289.2409169999883
+    },
+    {
+      "shard": 3,
+      "clips": 6091,
+      "sha256": "20e6f26ce1a8bccaf0b78a40c59a3f54d8cb7330cf0b0acf9ebb3607aa051138",
+      "seconds": 1978.3716772999614
+    },
+    {
+      "shard": 4,
+      "clips": 5318,
+      "sha256": "9f7d7ef3d93ba70b99250130613614b47cbcd2f3c82b986d582a0eb87087afd2",
+      "seconds": 1170.1965170002077
+    }
+  ],
+  "clip_level": {
+    "samples": 18265,
+    "top1_any_target_accuracy": 0.6696961401587737,
+    "top3_any_target_accuracy": 0.8635641938133042,
+    "per_class": {
+      "Agelaius_phoeniceus": {
+        "label": 0,
+        "support": 5849,
+        "top1_recall": 0.679774320396649
+      },
+      "Cardinalis_cardinalis": {
+        "label": 1,
+        "support": 3641,
+        "top1_recall": 0.46388354847569346
+      },
+      "Certhia_americana": {
+        "label": 2,
+        "support": 175,
+        "top1_recall": 0.9028571428571428
+      },
+      "Corvus_brachyrhynchos": {
+        "label": 3,
+        "support": 3567,
+        "top1_recall": 0.9649565461171853
+      },
+      "Setophaga_aestiva": {
+        "label": 4,
+        "support": 318,
+        "top1_recall": 0.06289308176100629
+      },
+      "Setophaga_ruticilla": {
+        "label": 5,
+        "support": 0,
+        "top1_recall": null
+      },
+      "Spinus_tristis": {
+        "label": 6,
+        "support": 2677,
+        "top1_recall": 0.4852446768771012
+      },
+      "Turdus_migratorius": {
+        "label": 7,
+        "support": 3056,
+        "top1_recall": 0.5392670157068062
+      }
+    }
+  },
+  "globally_singleton_clip_level": {
+    "samples": 9626,
+    "accuracy": 0.7268855183877,
+    "supported_macro_f1": 0.6383345775104489,
+    "supported_classes": [
+      "Agelaius_phoeniceus",
+      "Cardinalis_cardinalis",
+      "Certhia_americana",
+      "Corvus_brachyrhynchos",
+      "Setophaga_aestiva",
+      "Spinus_tristis",
+      "Turdus_migratorius"
+    ],
+    "confusion_matrix": [
+      [
+        2231,
+        14,
+        33,
+        447,
+        22,
+        49,
+        8,
+        34
+      ],
+      [
+        22,
+        972,
+        10,
+        525,
+        7,
+        35,
+        6,
+        56
+      ],
+      [
+        0,
+        1,
+        102,
+        6,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        9,
+        7,
+        3,
+        1917,
+        6,
+        3,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1,
+        40,
+        20,
+        63,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        44,
+        5,
+        49,
+        326,
+        110,
+        98,
+        826,
+        25
+      ],
+      [
+        74,
+        35,
+        23,
+        290,
+        18,
+        113,
+        6,
+        929
+      ]
+    ]
+  }
+}

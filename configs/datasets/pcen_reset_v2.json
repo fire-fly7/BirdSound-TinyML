@@ -1,0 +1,76 @@
+{
+  "dataset_id": "birdset_focal8_pcen_reset_v2",
+  "labels": [
+    "Agelaius_phoeniceus",
+    "Cardinalis_cardinalis",
+    "Certhia_americana",
+    "Corvus_brachyrhynchos",
+    "Setophaga_aestiva",
+    "Setophaga_ruticilla",
+    "Spinus_tristis",
+    "Turdus_migratorius"
+  ],
+  "manifest": "src/dataset_processing/output/PCEN_full_chain_v2/manifest.json",
+  "manifest_sha256": "58b869ca5bfdbe55b54a1164c03b44e65f5f1c4f8060bc0776132f4b7313ce80",
+  "feature_dirs": {
+    "LogMel": "src/dataset_processing/output/PCEN_full_chain_v2/source/LogMel",
+    "PCEN": "src/dataset_processing/output/PCEN_full_chain_v2/source/PCEN",
+    "MFCC": "src/dataset_processing/output/PCEN_full_chain_v2/source/MFCC"
+  },
+  "external_dirs": {
+    "LogMel": {
+      "db3v": "src/dataset_processing/output/PCEN_full_chain_v2/db3v/LogMel",
+      "ssw": "src/dataset_processing/output/PCEN_full_chain_v2/ssw/LogMel/test"
+    },
+    "PCEN": {
+      "db3v": "src/dataset_processing/output/PCEN_full_chain_v2/db3v/PCEN",
+      "ssw": "src/dataset_processing/output/PCEN_full_chain_v2/ssw/PCEN/test"
+    },
+    "MFCC": {
+      "db3v": "src/dataset_processing/output/PCEN_full_chain_v2/db3v/MFCC",
+      "ssw": "src/dataset_processing/output/PCEN_full_chain_v2/ssw/MFCC/test"
+    }
+  },
+  "experiment_output": "exports/fusion_stages_pcen_reset_v2",
+  "pcen_mode": "per_window_reset",
+  "pcen_context": "source/SSW original recording; DB3V each physical 8-second file",
+  "frontend_specs": {
+    "LogMel": {
+      "kind": "LogMel",
+      "mel_bands": 40,
+      "coefficients": null,
+      "shape": [
+        32,
+        40
+      ],
+      "base_frontend_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2",
+      "revision": 1,
+      "sha256": "2ed11364ec8d1b8db6e03a60773565824be2a20bca4a6f0c4e15b2fcdb9db11d"
+    },
+    "PCEN": {
+      "kind": "PCEN",
+      "mel_bands": 40,
+      "coefficients": null,
+      "shape": [
+        32,
+        40
+      ],
+      "base_frontend_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2",
+      "revision": 1,
+      "sha256": "a8fb58923052fa5eace95284bf493a5ecf011753722a3ce375ee4558a727e87a"
+    },
+    "MFCC": {
+      "kind": "MFCC",
+      "mel_bands": 128,
+      "coefficients": 13,
+      "shape": [
+        32,
+        13
+      ],
+      "base_frontend_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2",
+      "revision": 1,
+      "sha256": "f557942771e9f87a5c378ab590d9db685b0dc73fb36cc618914a653ddad14aae"
+    }
+  },
+  "external_role": "previously observed development evaluation"
+}

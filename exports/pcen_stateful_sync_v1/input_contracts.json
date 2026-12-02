@@ -1,0 +1,141 @@
+{
+  "labels": [
+    "Agelaius_phoeniceus",
+    "Cardinalis_cardinalis",
+    "Certhia_americana",
+    "Corvus_brachyrhynchos",
+    "Setophaga_aestiva",
+    "Setophaga_ruticilla",
+    "Spinus_tristis",
+    "Turdus_migratorius"
+  ],
+  "models": [
+    {
+      "model": "PCENStateful",
+      "features": [
+        "PCENStateful"
+      ],
+      "feature_specs": {
+        "PCENStateful": {
+          "kind": "PCENStateful",
+          "mel_bands": 40,
+          "coefficients": null,
+          "shape": [
+            32,
+            40
+          ],
+          "base_frontend_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2",
+          "revision": 2,
+          "state_policy": "carry_iir_delay_within_recording",
+          "gap_policy": "process_context_or_reset",
+          "stft_policy": "legacy_window_local_32_frames",
+          "initialization": "librosa_default_zi",
+          "sha256": "5236a2eeb7a611ce36285b724da176283d70bf0fbeb1a99d63bfa3d4e359f689"
+        }
+      },
+      "float_input_shape": [
+        1,
+        32,
+        40,
+        1
+      ],
+      "normalization": [
+        [
+          0.44741801367918127,
+          0.2916002467299787
+        ]
+      ],
+      "pcen_state_scope": "same original recording; reset on recording change or unknown gap",
+      "override_base_contract_fields": {
+        "pcen.reset": "recording_scoped_continuous_history"
+      },
+      "model_sha256": "512f44c3d74045464f3764f0be115b309d0e82dbe05927c8c3d7fd83410c249d",
+      "tflite_path": "exports\\pcen_stateful_sync_v1\\evaluation\\PCENStateful\\model.int8.tflite",
+      "tflite_sha256": "aee0c43d6cefa7c8135e559604844f8629a081102eb02a84343dda7e8bbd0561",
+      "integer_input_interface": {
+        "dtype": "int8",
+        "shape_signature": [
+          -1,
+          32,
+          40,
+          1
+        ],
+        "scale": 0.04249212518334389,
+        "zero_point": -92
+      },
+      "firmware_validation": "not performed"
+    },
+    {
+      "model": "FusionStateful",
+      "features": [
+        "LogMel",
+        "PCENStateful"
+      ],
+      "feature_specs": {
+        "LogMel": {
+          "kind": "LogMel",
+          "mel_bands": 40,
+          "coefficients": null,
+          "shape": [
+            32,
+            40
+          ],
+          "base_frontend_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2",
+          "revision": 1,
+          "sha256": "2ed11364ec8d1b8db6e03a60773565824be2a20bca4a6f0c4e15b2fcdb9db11d"
+        },
+        "PCENStateful": {
+          "kind": "PCENStateful",
+          "mel_bands": 40,
+          "coefficients": null,
+          "shape": [
+            32,
+            40
+          ],
+          "base_frontend_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2",
+          "revision": 2,
+          "state_policy": "carry_iir_delay_within_recording",
+          "gap_policy": "process_context_or_reset",
+          "stft_policy": "legacy_window_local_32_frames",
+          "initialization": "librosa_default_zi",
+          "sha256": "5236a2eeb7a611ce36285b724da176283d70bf0fbeb1a99d63bfa3d4e359f689"
+        }
+      },
+      "float_input_shape": [
+        1,
+        32,
+        40,
+        2
+      ],
+      "normalization": [
+        [
+          -31.764488508851507,
+          14.305156862759398
+        ],
+        [
+          0.44741801367918127,
+          0.2916002467299787
+        ]
+      ],
+      "pcen_state_scope": "same original recording; reset on recording change or unknown gap",
+      "override_base_contract_fields": {
+        "pcen.reset": "recording_scoped_continuous_history"
+      },
+      "model_sha256": "608f8ae1bd7161419991b987a555d314540d8fbf99c1aecc8c9683db9067a1b6",
+      "tflite_path": "exports\\pcen_stateful_sync_v1\\evaluation\\FusionStateful\\model.int8.tflite",
+      "tflite_sha256": "bb5b7c93fd43b8df9330330038ee0d41354d2cc8fa98beab35e760bd9dcc48ca",
+      "integer_input_interface": {
+        "dtype": "int8",
+        "shape_signature": [
+          -1,
+          32,
+          40,
+          2
+        ],
+        "scale": 0.04969900846481323,
+        "zero_point": -60
+      },
+      "firmware_validation": "not performed"
+    }
+  ]
+}

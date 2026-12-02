@@ -25,6 +25,13 @@ def main() -> int:
     parser.add_argument('--source-commit', default='unknown')
     parser.add_argument('--check', action='store_true', help='Verify checkout synchronization without writing.')
     args = parser.parse_args()
+    if args.metadata:
+        metadata=json.loads(args.metadata.read_text(encoding='utf-8'))
+        runtime=metadata.get('frontend_runtime',{})
+        if any(s.get('kind')=='PCENStateful' for s in runtime.get('feature_specs',[])):
+            parser.error('Stateful PCEN requires firmware frontend API v2; legacy synchronization/export is disabled')
+        if runtime and any(pair != [0.,1.] for pair in runtime.get('normalization',[])):
+            parser.error('External normalization requires firmware integration before legacy synchronization/export')
     synchronized = ['shared/deployment_contract.json', 'shared/deployment_contract.py',
                     'tools/generate_mfcc_frontend_tables.py', 'tools/generate_model_bundle.py']
     if args.firmware_root:

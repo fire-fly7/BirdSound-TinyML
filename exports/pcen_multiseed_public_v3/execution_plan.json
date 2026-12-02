@@ -1,0 +1,847 @@
+{
+  "protocol": {
+    "protocol_id": "pcen_multiseed_public_v3",
+    "status": "designed_after_official_metadata_audit_before_any_new_domain_model_scores",
+    "source_profile": "configs/datasets/pcen_stateful_v2.json",
+    "source_split_policy": "freeze existing recordist-disjoint training and validation; do not reinterpret validation as independent test",
+    "seeds": [
+      42,
+      123,
+      2026,
+      3407,
+      7777,
+      11,
+      29,
+      97,
+      2027,
+      8191
+    ],
+    "initial_replication_seeds": [
+      42,
+      123,
+      2026,
+      3407,
+      7777
+    ],
+    "exploratory_reference_seed": 42,
+    "fresh_replication_seeds": [
+      123,
+      2026,
+      3407,
+      7777,
+      11,
+      29,
+      97,
+      2027,
+      8191
+    ],
+    "stopping_rule": "complete all nine fresh seeds for confirmatory seed analysis; do not stop early based on the first four seed effects or p-values",
+    "epochs": 30,
+    "batch_size": 32,
+    "patience": 8,
+    "selection": "source_validation_recording_macro_f1_only",
+    "calibration_windows": 256,
+    "calibration_policy": "same uniformly spaced source-training window indices across seeds; fitted training normalization only",
+    "precisions": [
+      "FP32",
+      "INT8"
+    ],
+    "methods": [
+      {
+        "id": "logmel",
+        "family": "single",
+        "feature": "LogMel",
+        "role": "baseline"
+      },
+      {
+        "id": "pcen",
+        "family": "single",
+        "feature": "PCEN",
+        "role": "baseline_recording_stateful"
+      },
+      {
+        "id": "mfcc",
+        "family": "single",
+        "feature": "MFCC",
+        "role": "baseline_native_13_dimensions"
+      },
+      {
+        "id": "delta",
+        "family": "single",
+        "feature": "DeltaLogMel",
+        "role": "baseline"
+      },
+      {
+        "id": "pcen_embedding",
+        "family": "fusion",
+        "pair": "pcen",
+        "stage": "embedding",
+        "role": "primary_fusion_fixed_after_development"
+      },
+      {
+        "id": "duplicate_embedding",
+        "family": "fusion",
+        "pair": "duplicate",
+        "stage": "embedding",
+        "role": "matched_architecture_capacity_control"
+      },
+      {
+        "id": "pcen_input",
+        "family": "fusion",
+        "pair": "pcen",
+        "stage": "input",
+        "role": "negative_early_fusion_control"
+      },
+      {
+        "id": "pcen_decision",
+        "family": "fusion",
+        "pair": "pcen",
+        "stage": "decision",
+        "role": "secondary_fusion"
+      }
+    ],
+    "public_data": {
+      "repository": "DBD-research-group/BirdSet",
+      "revision": "806ed2cda4ddcbe6efa194ccafff930aa0e557ce",
+      "candidate_new_domains": [
+        "POW",
+        "HSN",
+        "SNE"
+      ],
+      "primary_candidate": "POW",
+      "audited_target_coverage": {
+        "POW": 6,
+        "HSN": 2,
+        "SNE": 3,
+        "SSW_expanded": 7
+      },
+      "coverage_caveat": "only American Robin is shared by all four soundscape sets; do not average these as interchangeable eight-class tests",
+      "existing_development_domains": [
+        "DB3V",
+        "SSW_positive_common_197_recordings"
+      ],
+      "expanded_development_evaluation": "SSW official test_5s with all target-positive and annotation-negative segments, excluding the 14 historical support recordings",
+      "threshold_calibration": "SSW historical 14 support recordings only; no gradient updates",
+      "new_domain_gate": "audit target coverage and original-recording overlap before selection; verify raw-audio/PCM fingerprints before claiming independent confirmation",
+      "negative_definition": "no annotated occurrence of any of the eight targets; separate non-target-bird and no-bird-annotation strata; not a human-reviewed training Other class"
+    },
+    "evaluation": {
+      "primary_precision": "INT8",
+      "primary_comparison": "pcen_embedding versus PCEN single and versus LogMel single; also report MFCC, Delta and duplicate control",
+      "primary_endpoint": "POW supported-target macro average precision on all 4560 official segments, including multi-target and annotation-negative clips; fixed six annotated targets, with rare-class support disclosed",
+      "secondary_endpoints": [
+        "target_singleton_macro_f1",
+        "globally_singleton_macro_f1_for_legacy_comparability",
+        "target_positive_top1_hit",
+        "per_class_average_precision",
+        "per_class_precision_recall_f1",
+        "presence_auroc",
+        "presence_auprc",
+        "test_false_positive_rate_at_development_fixed_threshold",
+        "test_presence_recall_at_development_fixed_threshold"
+      ],
+      "primary_supported_codes": [
+        "rewbla",
+        "norcar",
+        "brncre",
+        "amecro",
+        "amered",
+        "amerob"
+      ],
+      "positive_coverage_warning": "POW has only 38 globally-singleton target clips and some targets have 1-2 positives; retain all classes in supported-target mAP, separately disclose all class supports and wide uncertainty",
+      "rejection_score": "maximum of eight class probabilities; reject when score is below threshold",
+      "threshold_rule": "5th percentile (lower order statistic) of target-positive support-clip scores; freeze separately per model, seed and precision; this targets support presence recall, not species-classification recall",
+      "reporting": "supported and absent species, class counts, constant source-majority and uniform-random expected Top1; keep full natural class prevalence",
+      "other_training": false
+    },
+    "statistics": {
+      "seed_reporting": "all ten descriptive replications and nine fresh-seed confirmatory effects separately; first five are an initial replication stage only",
+      "unit": "original recording; use site/day as higher cluster when available; never bootstrap overlapping one-second windows as independent",
+      "paired_cluster_bootstrap_repetitions": 10000,
+      "confidence_level": 0.95,
+      "bootstrap_seed": 99173,
+      "primary_seed_test": "exact two-sided paired sign-flip on nine fresh-seed POW mAP differences, conditional on this fixed corpus, followed by Holm adjustment for the two contrasts",
+      "primary_multiplicity": "Holm correction for two prespecified primary contrasts",
+      "small_seed_caveat": "five seeds alone have minimum two-sided sign-flip p=2/32; nine fresh seeds have minimum p=2/512. POW has only four upstream recording groups, so seed significance does not establish new-site population generalization",
+      "decision_rule": "report paired effect sizes and cluster intervals; claim cross-domain consistency only if replicated on each prespecified confirmation domain, with no material regression hidden by averaging"
+    },
+    "output": "exports/pcen_multiseed_public_v3"
+  },
+  "commands": [
+    {
+      "seed": 123,
+      "study": "singles",
+      "arguments": [
+        "benchmark_active_training.py",
+        "--dataset-profile",
+        "configs/datasets/pcen_stateful_v2.json",
+        "--seed",
+        "123",
+        "--epochs",
+        "30",
+        "--output",
+        "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\pcen_multiseed_public_v3\\runs\\seed_123\\singles"
+      ]
+    },
+    {
+      "seed": 123,
+      "study": "pcen",
+      "arguments": [
+        "run_fusion_stages_8class.py",
+        "--dataset-profile",
+        "configs/datasets/pcen_stateful_v2.json",
+        "--seed",
+        "123",
+        "--epochs",
+        "30",
+        "--pairs",
+        "pcen",
+        "--stages",
+        "input",
+        "embedding",
+        "decision",
+        "--external",
+        "--output",
+        "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\pcen_multiseed_public_v3\\runs\\seed_123\\pcen"
+      ]
+    },
+    {
+      "seed": 123,
+      "study": "capacity",
+      "arguments": [
+        "run_fusion_stages_8class.py",
+        "--dataset-profile",
+        "configs/datasets/pcen_stateful_v2.json",
+        "--seed",
+        "123",
+        "--epochs",
+        "30",
+        "--pairs",
+        "duplicate",
+        "--stages",
+        "embedding",
+        "--external",
+        "--output",
+        "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\pcen_multiseed_public_v3\\runs\\seed_123\\capacity"
+      ]
+    },
+    {
+      "seed": 2026,
+      "study": "singles",
+      "arguments": [
+        "benchmark_active_training.py",
+        "--dataset-profile",
+        "configs/datasets/pcen_stateful_v2.json",
+        "--seed",
+        "2026",
+        "--epochs",
+        "30",
+        "--output",
+        "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\pcen_multiseed_public_v3\\runs\\seed_2026\\singles"
+      ]
+    },
+    {
+      "seed": 2026,
+      "study": "pcen",
+      "arguments": [
+        "run_fusion_stages_8class.py",
+        "--dataset-profile",
+        "configs/datasets/pcen_stateful_v2.json",
+        "--seed",
+        "2026",
+        "--epochs",
+        "30",
+        "--pairs",
+        "pcen",
+        "--stages",
+        "input",
+        "embedding",
+        "decision",
+        "--external",
+        "--output",
+        "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\pcen_multiseed_public_v3\\runs\\seed_2026\\pcen"
+      ]
+    },
+    {
+      "seed": 2026,
+      "study": "capacity",
+      "arguments": [
+        "run_fusion_stages_8class.py",
+        "--dataset-profile",
+        "configs/datasets/pcen_stateful_v2.json",
+        "--seed",
+        "2026",
+        "--epochs",
+        "30",
+        "--pairs",
+        "duplicate",
+        "--stages",
+        "embedding",
+        "--external",
+        "--output",
+        "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\pcen_multiseed_public_v3\\runs\\seed_2026\\capacity"
+      ]
+    },
+    {
+      "seed": 3407,
+      "study": "singles",
+      "arguments": [
+        "benchmark_active_training.py",
+        "--dataset-profile",
+        "configs/datasets/pcen_stateful_v2.json",
+        "--seed",
+        "3407",
+        "--epochs",
+        "30",
+        "--output",
+        "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\pcen_multiseed_public_v3\\runs\\seed_3407\\singles"
+      ]
+    },
+    {
+      "seed": 3407,
+      "study": "pcen",
+      "arguments": [
+        "run_fusion_stages_8class.py",
+        "--dataset-profile",
+        "configs/datasets/pcen_stateful_v2.json",
+        "--seed",
+        "3407",
+        "--epochs",
+        "30",
+        "--pairs",
+        "pcen",
+        "--stages",
+        "input",
+        "embedding",
+        "decision",
+        "--external",
+        "--output",
+        "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\pcen_multiseed_public_v3\\runs\\seed_3407\\pcen"
+      ]
+    },
+    {
+      "seed": 3407,
+      "study": "capacity",
+      "arguments": [
+        "run_fusion_stages_8class.py",
+        "--dataset-profile",
+        "configs/datasets/pcen_stateful_v2.json",
+        "--seed",
+        "3407",
+        "--epochs",
+        "30",
+        "--pairs",
+        "duplicate",
+        "--stages",
+        "embedding",
+        "--external",
+        "--output",
+        "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\pcen_multiseed_public_v3\\runs\\seed_3407\\capacity"
+      ]
+    },
+    {
+      "seed": 7777,
+      "study": "singles",
+      "arguments": [
+        "benchmark_active_training.py",
+        "--dataset-profile",
+        "configs/datasets/pcen_stateful_v2.json",
+        "--seed",
+        "7777",
+        "--epochs",
+        "30",
+        "--output",
+        "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\pcen_multiseed_public_v3\\runs\\seed_7777\\singles"
+      ]
+    },
+    {
+      "seed": 7777,
+      "study": "pcen",
+      "arguments": [
+        "run_fusion_stages_8class.py",
+        "--dataset-profile",
+        "configs/datasets/pcen_stateful_v2.json",
+        "--seed",
+        "7777",
+        "--epochs",
+        "30",
+        "--pairs",
+        "pcen",
+        "--stages",
+        "input",
+        "embedding",
+        "decision",
+        "--external",
+        "--output",
+        "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\pcen_multiseed_public_v3\\runs\\seed_7777\\pcen"
+      ]
+    },
+    {
+      "seed": 7777,
+      "study": "capacity",
+      "arguments": [
+        "run_fusion_stages_8class.py",
+        "--dataset-profile",
+        "configs/datasets/pcen_stateful_v2.json",
+        "--seed",
+        "7777",
+        "--epochs",
+        "30",
+        "--pairs",
+        "duplicate",
+        "--stages",
+        "embedding",
+        "--external",
+        "--output",
+        "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\pcen_multiseed_public_v3\\runs\\seed_7777\\capacity"
+      ]
+    },
+    {
+      "seed": 11,
+      "study": "singles",
+      "arguments": [
+        "benchmark_active_training.py",
+        "--dataset-profile",
+        "configs/datasets/pcen_stateful_v2.json",
+        "--seed",
+        "11",
+        "--epochs",
+        "30",
+        "--output",
+        "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\pcen_multiseed_public_v3\\runs\\seed_11\\singles"
+      ]
+    },
+    {
+      "seed": 11,
+      "study": "pcen",
+      "arguments": [
+        "run_fusion_stages_8class.py",
+        "--dataset-profile",
+        "configs/datasets/pcen_stateful_v2.json",
+        "--seed",
+        "11",
+        "--epochs",
+        "30",
+        "--pairs",
+        "pcen",
+        "--stages",
+        "input",
+        "embedding",
+        "decision",
+        "--external",
+        "--output",
+        "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\pcen_multiseed_public_v3\\runs\\seed_11\\pcen"
+      ]
+    },
+    {
+      "seed": 11,
+      "study": "capacity",
+      "arguments": [
+        "run_fusion_stages_8class.py",
+        "--dataset-profile",
+        "configs/datasets/pcen_stateful_v2.json",
+        "--seed",
+        "11",
+        "--epochs",
+        "30",
+        "--pairs",
+        "duplicate",
+        "--stages",
+        "embedding",
+        "--external",
+        "--output",
+        "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\pcen_multiseed_public_v3\\runs\\seed_11\\capacity"
+      ]
+    },
+    {
+      "seed": 29,
+      "study": "singles",
+      "arguments": [
+        "benchmark_active_training.py",
+        "--dataset-profile",
+        "configs/datasets/pcen_stateful_v2.json",
+        "--seed",
+        "29",
+        "--epochs",
+        "30",
+        "--output",
+        "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\pcen_multiseed_public_v3\\runs\\seed_29\\singles"
+      ]
+    },
+    {
+      "seed": 29,
+      "study": "pcen",
+      "arguments": [
+        "run_fusion_stages_8class.py",
+        "--dataset-profile",
+        "configs/datasets/pcen_stateful_v2.json",
+        "--seed",
+        "29",
+        "--epochs",
+        "30",
+        "--pairs",
+        "pcen",
+        "--stages",
+        "input",
+        "embedding",
+        "decision",
+        "--external",
+        "--output",
+        "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\pcen_multiseed_public_v3\\runs\\seed_29\\pcen"
+      ]
+    },
+    {
+      "seed": 29,
+      "study": "capacity",
+      "arguments": [
+        "run_fusion_stages_8class.py",
+        "--dataset-profile",
+        "configs/datasets/pcen_stateful_v2.json",
+        "--seed",
+        "29",
+        "--epochs",
+        "30",
+        "--pairs",
+        "duplicate",
+        "--stages",
+        "embedding",
+        "--external",
+        "--output",
+        "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\pcen_multiseed_public_v3\\runs\\seed_29\\capacity"
+      ]
+    },
+    {
+      "seed": 97,
+      "study": "singles",
+      "arguments": [
+        "benchmark_active_training.py",
+        "--dataset-profile",
+        "configs/datasets/pcen_stateful_v2.json",
+        "--seed",
+        "97",
+        "--epochs",
+        "30",
+        "--output",
+        "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\pcen_multiseed_public_v3\\runs\\seed_97\\singles"
+      ]
+    },
+    {
+      "seed": 97,
+      "study": "pcen",
+      "arguments": [
+        "run_fusion_stages_8class.py",
+        "--dataset-profile",
+        "configs/datasets/pcen_stateful_v2.json",
+        "--seed",
+        "97",
+        "--epochs",
+        "30",
+        "--pairs",
+        "pcen",
+        "--stages",
+        "input",
+        "embedding",
+        "decision",
+        "--external",
+        "--output",
+        "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\pcen_multiseed_public_v3\\runs\\seed_97\\pcen"
+      ]
+    },
+    {
+      "seed": 97,
+      "study": "capacity",
+      "arguments": [
+        "run_fusion_stages_8class.py",
+        "--dataset-profile",
+        "configs/datasets/pcen_stateful_v2.json",
+        "--seed",
+        "97",
+        "--epochs",
+        "30",
+        "--pairs",
+        "duplicate",
+        "--stages",
+        "embedding",
+        "--external",
+        "--output",
+        "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\pcen_multiseed_public_v3\\runs\\seed_97\\capacity"
+      ]
+    },
+    {
+      "seed": 2027,
+      "study": "singles",
+      "arguments": [
+        "benchmark_active_training.py",
+        "--dataset-profile",
+        "configs/datasets/pcen_stateful_v2.json",
+        "--seed",
+        "2027",
+        "--epochs",
+        "30",
+        "--output",
+        "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\pcen_multiseed_public_v3\\runs\\seed_2027\\singles"
+      ]
+    },
+    {
+      "seed": 2027,
+      "study": "pcen",
+      "arguments": [
+        "run_fusion_stages_8class.py",
+        "--dataset-profile",
+        "configs/datasets/pcen_stateful_v2.json",
+        "--seed",
+        "2027",
+        "--epochs",
+        "30",
+        "--pairs",
+        "pcen",
+        "--stages",
+        "input",
+        "embedding",
+        "decision",
+        "--external",
+        "--output",
+        "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\pcen_multiseed_public_v3\\runs\\seed_2027\\pcen"
+      ]
+    },
+    {
+      "seed": 2027,
+      "study": "capacity",
+      "arguments": [
+        "run_fusion_stages_8class.py",
+        "--dataset-profile",
+        "configs/datasets/pcen_stateful_v2.json",
+        "--seed",
+        "2027",
+        "--epochs",
+        "30",
+        "--pairs",
+        "duplicate",
+        "--stages",
+        "embedding",
+        "--external",
+        "--output",
+        "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\pcen_multiseed_public_v3\\runs\\seed_2027\\capacity"
+      ]
+    },
+    {
+      "seed": 8191,
+      "study": "singles",
+      "arguments": [
+        "benchmark_active_training.py",
+        "--dataset-profile",
+        "configs/datasets/pcen_stateful_v2.json",
+        "--seed",
+        "8191",
+        "--epochs",
+        "30",
+        "--output",
+        "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\pcen_multiseed_public_v3\\runs\\seed_8191\\singles"
+      ]
+    },
+    {
+      "seed": 8191,
+      "study": "pcen",
+      "arguments": [
+        "run_fusion_stages_8class.py",
+        "--dataset-profile",
+        "configs/datasets/pcen_stateful_v2.json",
+        "--seed",
+        "8191",
+        "--epochs",
+        "30",
+        "--pairs",
+        "pcen",
+        "--stages",
+        "input",
+        "embedding",
+        "decision",
+        "--external",
+        "--output",
+        "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\pcen_multiseed_public_v3\\runs\\seed_8191\\pcen"
+      ]
+    },
+    {
+      "seed": 8191,
+      "study": "capacity",
+      "arguments": [
+        "run_fusion_stages_8class.py",
+        "--dataset-profile",
+        "configs/datasets/pcen_stateful_v2.json",
+        "--seed",
+        "8191",
+        "--epochs",
+        "30",
+        "--pairs",
+        "duplicate",
+        "--stages",
+        "embedding",
+        "--external",
+        "--output",
+        "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\pcen_multiseed_public_v3\\runs\\seed_8191\\capacity"
+      ]
+    }
+  ],
+  "total_models": 80,
+  "reusable_seed42_models": 8,
+  "fresh_training_models": 72,
+  "precision_model_artifacts": 160,
+  "dataset_audit_sha256": "917d2d82c7f78e1b4e4e9af337438d22d638c605d8b3a84914ea46a6e220c9df",
+  "coverage": {
+    "POW": {
+      "total_official_clips": 4560,
+      "evaluation_clips": 4560,
+      "original_recordings": 76,
+      "statistical_resampling_groups": 4,
+      "strata": {
+        "no_bird_annotation": 146,
+        "non_target_birds": 2397,
+        "target_positive": 2017,
+        "globally_singleton_target": 38
+      },
+      "positive_clips_by_target": {
+        "rewbla": 2,
+        "norcar": 990,
+        "brncre": 1,
+        "amecro": 1067,
+        "yelwar": 0,
+        "amered": 272,
+        "amegfi": 0,
+        "amerob": 25
+      },
+      "supported_targets": [
+        "rewbla",
+        "norcar",
+        "brncre",
+        "amecro",
+        "amered",
+        "amerob"
+      ],
+      "absent_targets": [
+        "yelwar",
+        "amegfi"
+      ],
+      "calibration_clips": 0,
+      "audio_acquired": false,
+      "pcm_dedup_verified": false
+    },
+    "HSN": {
+      "total_official_clips": 12000,
+      "evaluation_clips": 12000,
+      "original_recordings": 100,
+      "statistical_resampling_groups": 5,
+      "strata": {
+        "non_target_birds": 5250,
+        "no_bird_annotation": 6623,
+        "short_tail_clips": 18,
+        "target_positive": 127,
+        "globally_singleton_target": 51
+      },
+      "positive_clips_by_target": {
+        "rewbla": 0,
+        "norcar": 0,
+        "brncre": 0,
+        "amecro": 0,
+        "yelwar": 1,
+        "amered": 0,
+        "amegfi": 0,
+        "amerob": 126
+      },
+      "supported_targets": [
+        "yelwar",
+        "amerob"
+      ],
+      "absent_targets": [
+        "rewbla",
+        "norcar",
+        "brncre",
+        "amecro",
+        "amered",
+        "amegfi"
+      ],
+      "calibration_clips": 0,
+      "audio_acquired": false,
+      "pcm_dedup_verified": false
+    },
+    "SNE": {
+      "total_official_clips": 23756,
+      "evaluation_clips": 23756,
+      "original_recordings": 33,
+      "statistical_resampling_groups": 4,
+      "strata": {
+        "no_bird_annotation": 7495,
+        "target_positive": 3615,
+        "globally_singleton_target": 2007,
+        "non_target_birds": 12646,
+        "short_tail_clips": 1
+      },
+      "positive_clips_by_target": {
+        "rewbla": 0,
+        "norcar": 0,
+        "brncre": 66,
+        "amecro": 0,
+        "yelwar": 0,
+        "amered": 0,
+        "amegfi": 1,
+        "amerob": 3555
+      },
+      "supported_targets": [
+        "brncre",
+        "amegfi",
+        "amerob"
+      ],
+      "absent_targets": [
+        "rewbla",
+        "norcar",
+        "amecro",
+        "yelwar",
+        "amered"
+      ],
+      "calibration_clips": 0,
+      "audio_acquired": false,
+      "pcm_dedup_verified": false
+    },
+    "SSW": {
+      "total_official_clips": 205200,
+      "evaluation_clips": 195120,
+      "original_recordings": 271,
+      "statistical_resampling_groups": 21,
+      "strata": {
+        "no_bird_annotation": 133814,
+        "non_target_birds": 43041,
+        "target_positive": 18265,
+        "globally_singleton_target": 9626
+      },
+      "positive_clips_by_target": {
+        "rewbla": 5849,
+        "norcar": 3641,
+        "brncre": 175,
+        "amecro": 3567,
+        "yelwar": 318,
+        "amered": 0,
+        "amegfi": 2677,
+        "amerob": 3056
+      },
+      "supported_targets": [
+        "rewbla",
+        "norcar",
+        "brncre",
+        "amecro",
+        "yelwar",
+        "amegfi",
+        "amerob"
+      ],
+      "absent_targets": [
+        "amered"
+      ],
+      "calibration_clips": 10080,
+      "audio_acquired": false,
+      "pcm_dedup_verified": false,
+      "new_original_recordings_vs_previous_development": 74
+    }
+  },
+  "source_profile_sha256": "512889ff9b0f6c6719936de242ed113eef9f992ec1f5d6f11a6759007f00fdd8",
+  "training_started": false,
+  "new_domain_scores_opened": false,
+  "source_validation_is_not_an_independent_local_test": true
+}

@@ -1,0 +1,223 @@
+{
+  "protocol_id": "birdsound9_dimensions_pcen_stateful_v2",
+  "labels": [
+    "Agelaius_phoeniceus",
+    "Cardinalis_cardinalis",
+    "Certhia_americana",
+    "Corvus_brachyrhynchos",
+    "Setophaga_aestiva",
+    "Setophaga_ruticilla",
+    "Spinus_tristis",
+    "Turdus_migratorius",
+    "Other"
+  ],
+  "other_definition": "No occurrence of any of the eight target species in the selected audio windows",
+  "task": "single_label_softmax",
+  "source_manifest": "src/dataset_processing/output/PCEN_full_chain_v2/source/LogMel/split_manifest.json",
+  "annotation_manifest": "exports/birdsound9_dimensions_pcen_stateful_v2/annotations.jsonl",
+  "output": "exports/birdsound9_dimensions_pcen_stateful_v2",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "epochs": 30,
+  "batch_size": 32,
+  "patience": 8,
+  "calibration_windows": 256,
+  "selection": "validation_source_recording_macro_f1",
+  "recipes": {
+    "dscnn_logmel16": {
+      "architecture": "ds_cnn",
+      "features": [
+        "LogMel16"
+      ],
+      "standardize": true
+    },
+    "dscnn_logmel24": {
+      "architecture": "ds_cnn",
+      "features": [
+        "LogMel24"
+      ],
+      "standardize": true
+    },
+    "dscnn_logmel32": {
+      "architecture": "ds_cnn",
+      "features": [
+        "LogMel32"
+      ],
+      "standardize": true
+    },
+    "dscnn_logmel40": {
+      "architecture": "ds_cnn",
+      "features": [
+        "LogMel40"
+      ],
+      "standardize": true
+    },
+    "dscnn_logmel64": {
+      "architecture": "ds_cnn",
+      "features": [
+        "LogMel64"
+      ],
+      "standardize": true
+    },
+    "dscnn_logmel80": {
+      "architecture": "ds_cnn",
+      "features": [
+        "LogMel80"
+      ],
+      "standardize": true
+    },
+    "dscnn_pcen16": {
+      "architecture": "ds_cnn",
+      "features": [
+        "PCEN16"
+      ],
+      "standardize": true
+    },
+    "dscnn_pcen24": {
+      "architecture": "ds_cnn",
+      "features": [
+        "PCEN24"
+      ],
+      "standardize": true
+    },
+    "dscnn_pcen32": {
+      "architecture": "ds_cnn",
+      "features": [
+        "PCEN32"
+      ],
+      "standardize": true
+    },
+    "dscnn_pcen40": {
+      "architecture": "ds_cnn",
+      "features": [
+        "PCEN40"
+      ],
+      "standardize": true
+    },
+    "dscnn_pcen64": {
+      "architecture": "ds_cnn",
+      "features": [
+        "PCEN64"
+      ],
+      "standardize": true
+    },
+    "dscnn_pcen80": {
+      "architecture": "ds_cnn",
+      "features": [
+        "PCEN80"
+      ],
+      "standardize": true
+    },
+    "dscnn_mfcc13": {
+      "architecture": "ds_cnn",
+      "features": [
+        "MFCC13"
+      ],
+      "standardize": true
+    },
+    "dscnn_mfcc20": {
+      "architecture": "ds_cnn",
+      "features": [
+        "MFCC20"
+      ],
+      "standardize": true
+    },
+    "dscnn_mfcc32": {
+      "architecture": "ds_cnn",
+      "features": [
+        "MFCC32"
+      ],
+      "standardize": true
+    },
+    "dscnn_mfcc40": {
+      "architecture": "ds_cnn",
+      "features": [
+        "MFCC40"
+      ],
+      "standardize": true
+    }
+  },
+  "external_role": "previously_observed_development_evaluation",
+  "required_splits": [
+    "train",
+    "validation",
+    "test"
+  ],
+  "source_validation_test_split": true,
+  "require_review_evidence": true,
+  "class_balance": true,
+  "test_role": "previously_observed_source_holdout",
+  "feature_specs": {
+    "LogMel16": {
+      "kind": "LogMel",
+      "mel_bands": 16
+    },
+    "LogMel24": {
+      "kind": "LogMel",
+      "mel_bands": 24
+    },
+    "LogMel32": {
+      "kind": "LogMel",
+      "mel_bands": 32
+    },
+    "LogMel40": {
+      "kind": "LogMel",
+      "mel_bands": 40
+    },
+    "LogMel64": {
+      "kind": "LogMel",
+      "mel_bands": 64
+    },
+    "LogMel80": {
+      "kind": "LogMel",
+      "mel_bands": 80
+    },
+    "PCEN16": {
+      "kind": "PCENStateful",
+      "mel_bands": 16
+    },
+    "PCEN24": {
+      "kind": "PCENStateful",
+      "mel_bands": 24
+    },
+    "PCEN32": {
+      "kind": "PCENStateful",
+      "mel_bands": 32
+    },
+    "PCEN40": {
+      "kind": "PCENStateful",
+      "mel_bands": 40
+    },
+    "PCEN64": {
+      "kind": "PCENStateful",
+      "mel_bands": 64
+    },
+    "PCEN80": {
+      "kind": "PCENStateful",
+      "mel_bands": 80
+    },
+    "MFCC13": {
+      "kind": "MFCC",
+      "mel_bands": 128,
+      "coefficients": 13
+    },
+    "MFCC20": {
+      "kind": "MFCC",
+      "mel_bands": 128,
+      "coefficients": 20
+    },
+    "MFCC32": {
+      "kind": "MFCC",
+      "mel_bands": 128,
+      "coefficients": 32
+    },
+    "MFCC40": {
+      "kind": "MFCC",
+      "mel_bands": 128,
+      "coefficients": 40
+    }
+  }
+}

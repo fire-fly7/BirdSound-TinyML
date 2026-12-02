@@ -49,6 +49,7 @@ def parse_arguments(
         or Path("src/dataset_processing") / "output" / f"{default_feature.upper()}_dataset_A_8class",
     )
     parser.add_argument("--feature", choices=FEATURE_CHOICES, default=default_feature)
+    parser.add_argument("--legacy-reset",action="store_true",help="Explicitly reproduce the historical window-reset PCEN frontend")
     parser.add_argument("--validation-ratio", type=float, default=VALIDATION_RATIO)
     parser.add_argument("--seed", type=int, default=RANDOM_SEED)
     parser.add_argument(
@@ -255,10 +256,8 @@ def features_for_segments(segments: np.ndarray, feature_type: str) -> np.ndarray
     elif feature_type == 'pcen':
         mel = librosa.feature.melspectrogram(y=segments, n_mels=MEL_COUNT,
                                             power=pcen['magnitude_power'], **common)
-        features = np.stack([librosa.pcen(item * pcen['input_scale'], sr=SAMPLE_RATE,
-                              hop_length=stft['hop_length'], gain=pcen['gain'], bias=pcen['bias'],
-                              power=pcen['power'], time_constant=pcen['time_constant'],
-                              eps=pcen['eps'], max_size=pcen['max_size']) for item in mel])
+        from shared.legacy.pcen_reset import from_mel
+        features = np.stack([from_mel(item) for item in mel])
     else:
         raise ValueError(f'Unsupported feature type: {feature_type}')
     return np.stack([fixed_feature_frames(feature.T) for feature in features])
@@ -383,6 +382,10 @@ def main(
     default_feature: str = "mfcc", default_output_dir: Path | None = None
 ) -> None:
     arguments = parse_arguments(default_feature, default_output_dir)
+    if arguments.feature=='pcen' and not arguments.legacy_reset:
+        raise ValueError('Use recording-aware prepare_pcen_stateful.py; historical reset PCEN requires --legacy-reset')
+    if arguments.feature=='pcen' and arguments.output_dir.exists():
+        raise FileExistsError('Archived reset-PCEN caches are immutable; reproduce into a new versioned output directory')
     if not 0 < arguments.validation_ratio < 1:
         raise ValueError("--validation-ratio must be between zero and one.")
     if arguments.max_slices_per_recording < 1:

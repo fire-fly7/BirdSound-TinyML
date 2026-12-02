@@ -54,6 +54,7 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW_DIR)
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--feature", choices=FEATURE_CHOICES, default="mfcc")
+    parser.add_argument("--legacy-reset",action="store_true")
     parser.add_argument(
         "--label-map",
         type=Path,
@@ -241,11 +242,15 @@ def write_output(
 
 def main() -> None:
     arguments = parse_arguments()
+    if arguments.feature=='pcen' and not arguments.legacy_reset:
+        raise ValueError('Use sync_pcen_stateful_external.py for original-recording context; crop-based reset PCEN requires --legacy-reset')
     if arguments.output_dir is None:
         prefix = {"mfcc": "MFCC", "logmel": "LogMel", "pcen": "PCEN"}[arguments.feature]
         arguments.output_dir = (
             Path("src/dataset_processing") / "output" / f"{prefix}_dataset_BirdSet_SSW_8class"
         )
+    if arguments.feature=='pcen' and not arguments.metadata_only and arguments.output_dir.exists():
+        raise FileExistsError('Archived reset-PCEN caches are immutable; use a new versioned output directory')
     label_map = load_label_map(arguments.label_map)
     metadata_path = download(f"{BASE_URL}/{METADATA_NAME}", arguments.raw_dir / METADATA_NAME)
     selected, audit = load_metadata(metadata_path, label_map)

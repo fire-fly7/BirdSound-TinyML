@@ -1,0 +1,134 @@
+{
+  "dataset_id": "birdset_focal8_pcen_reset_v2",
+  "profile": {
+    "dataset_id": "birdset_focal8_pcen_reset_v2",
+    "labels": [
+      "Agelaius_phoeniceus",
+      "Cardinalis_cardinalis",
+      "Certhia_americana",
+      "Corvus_brachyrhynchos",
+      "Setophaga_aestiva",
+      "Setophaga_ruticilla",
+      "Spinus_tristis",
+      "Turdus_migratorius"
+    ],
+    "manifest": "src/dataset_processing/output/PCEN_full_chain_v2/manifest.json",
+    "manifest_sha256": "58b869ca5bfdbe55b54a1164c03b44e65f5f1c4f8060bc0776132f4b7313ce80",
+    "feature_dirs": {
+      "LogMel": "src/dataset_processing/output/PCEN_full_chain_v2/source/LogMel",
+      "PCEN": "src/dataset_processing/output/PCEN_full_chain_v2/source/PCEN",
+      "MFCC": "src/dataset_processing/output/PCEN_full_chain_v2/source/MFCC"
+    },
+    "external_dirs": {
+      "LogMel": {
+        "db3v": "src/dataset_processing/output/PCEN_full_chain_v2/db3v/LogMel",
+        "ssw": "src/dataset_processing/output/PCEN_full_chain_v2/ssw/LogMel/test"
+      },
+      "PCEN": {
+        "db3v": "src/dataset_processing/output/PCEN_full_chain_v2/db3v/PCEN",
+        "ssw": "src/dataset_processing/output/PCEN_full_chain_v2/ssw/PCEN/test"
+      },
+      "MFCC": {
+        "db3v": "src/dataset_processing/output/PCEN_full_chain_v2/db3v/MFCC",
+        "ssw": "src/dataset_processing/output/PCEN_full_chain_v2/ssw/MFCC/test"
+      }
+    },
+    "experiment_output": "exports/fusion_stages_pcen_reset_v2",
+    "pcen_mode": "per_window_reset",
+    "pcen_context": "source/SSW original recording; DB3V each physical 8-second file",
+    "frontend_specs": {
+      "LogMel": {
+        "kind": "LogMel",
+        "mel_bands": 40,
+        "coefficients": null,
+        "shape": [
+          32,
+          40
+        ],
+        "base_frontend_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2",
+        "revision": 1,
+        "sha256": "2ed11364ec8d1b8db6e03a60773565824be2a20bca4a6f0c4e15b2fcdb9db11d"
+      },
+      "PCEN": {
+        "kind": "PCEN",
+        "mel_bands": 40,
+        "coefficients": null,
+        "shape": [
+          32,
+          40
+        ],
+        "base_frontend_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2",
+        "revision": 1,
+        "sha256": "a8fb58923052fa5eace95284bf493a5ecf011753722a3ce375ee4558a727e87a"
+      },
+      "MFCC": {
+        "kind": "MFCC",
+        "mel_bands": 128,
+        "coefficients": 13,
+        "shape": [
+          32,
+          13
+        ],
+        "base_frontend_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2",
+        "revision": 1,
+        "sha256": "f557942771e9f87a5c378ab590d9db685b0dc73fb36cc618914a653ddad14aae"
+      }
+    },
+    "external_role": "previously observed development evaluation"
+  },
+  "features": [
+    "PCEN"
+  ],
+  "seed": 42,
+  "epochs": 30,
+  "normalization": "global mean/std from training windows per feature",
+  "weighting": "class and source balanced",
+  "early_stopping": "source recording macro-F1, patience 8",
+  "calibration": "256 uniformly spaced training windows",
+  "dataset_sha256": {
+    "PCEN": {
+      "xeno": {
+        "train_data.npy": "7de3653b5b34dfb2979aa5fe34e96e572491933cb3c81474b4d9cee9e47b2aaa",
+        "validation_data.npy": "96a54ec30ca2da60cbcf13fa4440b77ea298cb1234b49155568576353059c7e9",
+        "train_label.npy": "984adc7ee711c48a3ab693616a6c2168fd3516419ea70a6c0d52c64f18b950f3",
+        "validation_label.npy": "6df6d92a3f32b6f63a933fccc6c501f820ef772c324115674fb2dc96dbcb09ac",
+        "train_recording_index.npy": "717320663a0254d68360254ad268b0131a65cac35c8ed881d7f087e5393392a6",
+        "validation_recording_index.npy": "6d2a26aebce4ef5ec6a16f77149ca72bb613f6bd0a38ef613fbaf85f40a7f89a",
+        "train_sample_weight.npy": "30a117c926d80da749b2f31b939e19aa3ed2555f885ddfdbb51d480248c17bd4",
+        "split_manifest.json": "d948d4a5e81bbb681c6254680fa2f92648f09227b0e756a8258ac84048205d63",
+        "label_map.json": "9a00b7d486793467d4136c8c9cf3e2d11de4d610b2e4b773749f4d31a1947cbf"
+      },
+      "db3v": {
+        "region_1_data.npy": "bfe5b1313a1e8a06de9f85623514c5b1f8848174d5d7f24e2a9b2458d3fd93f0",
+        "region_1_label.npy": "2b95b041aa4f11a3ecd8502ccae7abf772b1cde8cbe14600c50f4402f43cbb9d",
+        "region_2_data.npy": "52448dcf76d0712383b36f399468d1fd8735a02d3aa1e5de588dde35d8c8e606",
+        "region_2_label.npy": "c0de40f192c442a34e1709f5adff2752736652c0db4e70be06ad785d38d6b9e1",
+        "region_3_data.npy": "080cef2d5ee5deeb2beb032b9e3644abe4bd0beb88b267e73a1de9a3bddb96c1",
+        "region_3_label.npy": "ff88a8dc5b4ab817a927da11443a725abfc726b015d89c3ea20a4e31da4b6f44",
+        "manifest.json": "ff37bb0507cdc0d3d4006e27b2ce1b1a7812026624bd836edfe5e3206010144d",
+        "split_manifest.json": "b3d222c61e343452023bc1a8bc5c70d6c016f3f1f6450507482b03b892a89038",
+        "label_map.json": "c20defff622a5f614f37c05ae4757fa8c9f4950793f2d87950f7bdc0ddc40ca7"
+      },
+      "ssw": {
+        "test_data.npy": "9d2467472d71c092a6559a5e5e1e37ae52452ae391dbb6aadcdfe185b82cdd42",
+        "test_clip_index.npy": "de1a1ccb4ecbd74bf14c081ba48f121d3a925ebf48cd4d2a97f641c1b9c634ea",
+        "test_clip_multilabel.npy": "db44b9f3c67a49039b4e0c631e16761de0e1f0341349a7f223e561b0f8d1a547",
+        "manifest.json": "a652944051918b3050e3091690f22d60b3d8c8655523bab91469fc245fcda1b4",
+        "label_map.json": "c20defff622a5f614f37c05ae4757fa8c9f4950793f2d87950f7bdc0ddc40ca7"
+      }
+    }
+  },
+  "implementation_sha256": "f68bbf134d8b6b8255332aa2c17f95073e61fdb5589fc888d7cb28fbf6939ac1",
+  "dependencies": {
+    "Tranin.py": "d255490723123e5f4070403a676c2ab78c2e63352bea86226f1755724f5a1ce0",
+    "int8_inference.py": "0197d55422d36fe85d0a837a3622ccf7201f4b32ae51b967718f71df9b7700af",
+    "run_channel_fusion.py": "d75dc973b21682df46de6678598ecd2273b88774d6bd56c7b9a5c1b57a1447a2",
+    "evaluate_int8_experiments.py": "f60886158febfbb487ad61c0449341420572f69693f05dcc062ac45e41746a84",
+    "evaluate_db3v.py": "bc3a7d6972dbb3049de6c51f2f82b549407f211b082d54b8186a3b87319be5c9"
+  },
+  "tensorflow": "2.19.0",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "external_role": "previously observed development evaluations; no external checkpoint selection",
+  "seeds_scope": "single seed preliminary"
+}

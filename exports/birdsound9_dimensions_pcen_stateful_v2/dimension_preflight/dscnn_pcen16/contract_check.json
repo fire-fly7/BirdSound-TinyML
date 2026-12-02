@@ -1,0 +1,123 @@
+{
+  "status": "untrained_synthetic_contract_check_only",
+  "feature": {
+    "kind": "PCENStateful",
+    "mel_bands": 16,
+    "coefficients": null,
+    "shape": [
+      32,
+      16
+    ],
+    "base_frontend_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2",
+    "revision": 2,
+    "state_policy": "carry_iir_delay_within_recording",
+    "gap_policy": "process_context_or_reset",
+    "stft_policy": "legacy_window_local_32_frames",
+    "initialization": "librosa_default_zi",
+    "sha256": "c9005eaa30e121a139747d362ee81faeef1ee0f4381b0226980a99516187a033"
+  },
+  "input_shape": [
+    32,
+    16,
+    1
+  ],
+  "labels": [
+    "Agelaius_phoeniceus",
+    "Cardinalis_cardinalis",
+    "Certhia_americana",
+    "Corvus_brachyrhynchos",
+    "Setophaga_aestiva",
+    "Setophaga_ruticilla",
+    "Spinus_tristis",
+    "Turdus_migratorius",
+    "Other"
+  ],
+  "model_sha256": "9977d858506073254d9e22e4e3092d102fc942c38202e0932ad94059c620d40b",
+  "quantization": {
+    "strict_int8": true,
+    "frontend_contract_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2",
+    "input": {
+      "dtype": "int8",
+      "shape_signature": [
+        -1,
+        32,
+        16,
+        1
+      ],
+      "scale": 0.020597150549292564,
+      "zero_point": -100
+    },
+    "output": {
+      "dtype": "int8",
+      "shape_signature": [
+        -1,
+        9
+      ],
+      "scale": 0.00390625,
+      "zero_point": -128
+    },
+    "tensor_dtype_counts": {
+      "int32": 6,
+      "int8": 26
+    },
+    "floating_point_tensor_count": 0,
+    "operators": [
+      "CONV_2D",
+      "DELEGATE",
+      "DEPTHWISE_CONV_2D",
+      "FULLY_CONNECTED",
+      "MAX_POOL_2D",
+      "MEAN",
+      "MUL",
+      "SOFTMAX"
+    ],
+    "forbidden_conversion_operators": [],
+    "model_path": "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\birdsound9_dimensions_pcen_stateful_v2\\dimension_preflight\\dscnn_pcen16\\untrained.h5",
+    "tflite_path": "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\birdsound9_dimensions_pcen_stateful_v2\\dimension_preflight\\dscnn_pcen16\\untrained.int8.tflite",
+    "tflite_bytes": 45744,
+    "tflite_sha256": "9977d858506073254d9e22e4e3092d102fc942c38202e0932ad94059c620d40b",
+    "keras_h5_bytes": 176216,
+    "output_activation": "softmax",
+    "representative_samples_requested": 3,
+    "representative_sources": [
+      "C:\\Users\\ENeS\\Desktop\\CODE\\exports\\birdsound9_dimensions_pcen_stateful_v2\\dimension_preflight\\dscnn_pcen16\\synthetic_calibration.npy"
+    ],
+    "conversion_seconds": 1.268962600035593,
+    "tensorflow_version": "2.19.0",
+    "frontend_runtime": {
+      "revision": 2,
+      "channels": [
+        "PCEN16"
+      ],
+      "feature_specs": [
+        {
+          "kind": "PCENStateful",
+          "mel_bands": 16,
+          "coefficients": null,
+          "shape": [
+            32,
+            16
+          ],
+          "base_frontend_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2",
+          "revision": 2,
+          "state_policy": "carry_iir_delay_within_recording",
+          "gap_policy": "process_context_or_reset",
+          "stft_policy": "legacy_window_local_32_frames",
+          "initialization": "librosa_default_zi",
+          "sha256": "c9005eaa30e121a139747d362ee81faeef1ee0f4381b0226980a99516187a033"
+        }
+      ],
+      "normalization": [
+        [
+          0.3436884582042694,
+          0.5980530977249146
+        ]
+      ],
+      "calibration_domain": "model_input",
+      "scope": "untrained synthetic contract check only",
+      "model_sha256": "7e495eb5cf67da6d2a30eee1ce833457367dfb258e09ffef6ef93d657e237278"
+    }
+  },
+  "no_training": true,
+  "no_scientific_accuracy": true
+}

@@ -1,0 +1,1 @@
+Snapshots are for evidence review. Restore files to their original src/experiments paths and use frozen dataset/protocol identities to reproduce; do not run directly from the snapshot directory. Training snapshots and later reporting/diagnostic snapshots are separated.

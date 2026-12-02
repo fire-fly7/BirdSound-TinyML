@@ -1,14 +1,7 @@
-"""Build the eight-class PCEN dataset with the shared comparison protocol."""
+"""Current PCEN entry point: recording-aware stateful extraction only.
 
-from pathlib import Path
+Historical reset replay is isolated in legacy/prepare_reset_pcen.py.
+"""
+from prepare_pcen_stateful import main
 
-from data_sugment_MFCC import main
-
-
-if __name__ == "__main__":
-    main(
-        default_feature="pcen",
-        default_output_dir=Path("src/dataset_processing")
-        / "output"
-        / "PCEN_dataset_A_8class",
-    )
+if __name__ == '__main__':main()

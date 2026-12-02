@@ -1,0 +1,2521 @@
+{
+  "summary": {
+    "arm": "residual_temporal",
+    "seed": 2026,
+    "precision": "INT8",
+    "parameters": 30091,
+    "int8_bytes": 52104,
+    "xeno_macro_f1": 0.5903385083458288,
+    "db3v_macro_f1": 0.6439867718278501,
+    "ssw_top1": 0.14525047905830824,
+    "ssw_singleton_macro_f1": 0.13720056488532406
+  },
+  "fp32_sha256": "a481150da6dbd306db77222d48d67edd236a8a9431a0e22a6032e172c7d22be7",
+  "input_quantization": {
+    "xeno": {
+      "validation_data.npy": {
+        "LogMel": {
+          "values": 4674560,
+          "clipped": 0,
+          "relative_rmse": 0.002959838596794201
+        },
+        "PCEN": {
+          "values": 4440832,
+          "clipped": 6,
+          "relative_rmse": 0.003319100572722557
+        }
+      }
+    },
+    "db3v": {
+      "region_1_data.npy": {
+        "LogMel": {
+          "values": 40775680,
+          "clipped": 0,
+          "relative_rmse": 0.0024000259523138103
+        },
+        "PCEN": {
+          "values": 38736896,
+          "clipped": 16,
+          "relative_rmse": 0.003330000525425466
+        }
+      },
+      "region_2_data.npy": {
+        "LogMel": {
+          "values": 256000,
+          "clipped": 0,
+          "relative_rmse": 0.0026240600215295
+        },
+        "PCEN": {
+          "values": 243200,
+          "clipped": 0,
+          "relative_rmse": 0.0033465050082861327
+        }
+      },
+      "region_3_data.npy": {
+        "LogMel": {
+          "values": 37406720,
+          "clipped": 0,
+          "relative_rmse": 0.002541905477524942
+        },
+        "PCEN": {
+          "values": 35536384,
+          "clipped": 46,
+          "relative_rmse": 0.0033241067607579517
+        }
+      }
+    },
+    "ssw": {
+      "test_data.npy": {
+        "LogMel": {
+          "values": 116896000,
+          "clipped": 0,
+          "relative_rmse": 0.0027697310557887296
+        },
+        "PCEN": {
+          "values": 111051200,
+          "clipped": 4,
+          "relative_rmse": 0.0034101258636816665
+        }
+      }
+    }
+  },
+  "int8": {
+    "strict_int8": true,
+    "tflite_bytes": 52104,
+    "tflite_sha256": "eb54b966ffe1a5cf02d95c8a929c5622bff4924eff4b5c1c9d00626a47b97315",
+    "output_scale": 0.00390625,
+    "output_zero_point": -128,
+    "operators": [
+      "ADD",
+      "CONV_2D",
+      "DELEGATE",
+      "DEPTHWISE_CONV_2D",
+      "FULLY_CONNECTED",
+      "MAX_POOL_2D",
+      "MEAN",
+      "MUL",
+      "SOFTMAX"
+    ],
+    "inputs": [
+      {
+        "name": "serving_default_logmel:0",
+        "shape": [
+          -1,
+          32,
+          40,
+          1
+        ],
+        "scale": 0.3137255012989044,
+        "zero_point": 127
+      },
+      {
+        "name": "serving_default_pcen:0",
+        "shape": [
+          -1,
+          32,
+          38,
+          1
+        ],
+        "scale": 0.012620181776583195,
+        "zero_point": -128
+      }
+    ]
+  },
+  "xeno": {
+    "dataset_dir": "src\\dataset_processing\\output\\LogMel_dataset_A_8class",
+    "inference": {
+      "samples": 3652,
+      "values": 9115392,
+      "clipped_low": 0,
+      "clipped_high": 6,
+      "input_saturation_fraction": 6.582273148538208e-07,
+      "inference_seconds": 0.3669145000167191,
+      "samples_per_second": 9953.272492184393
+    },
+    "slice_level": {
+      "samples": 3652,
+      "accuracy": 0.3644578313253012,
+      "balanced_accuracy": 0.3656387906384534,
+      "macro_precision": 0.42364966674369653,
+      "macro_recall": 0.3656387906384534,
+      "macro_f1": 0.37282119178451,
+      "weighted_f1": 0.3734517984105932,
+      "top_3_accuracy": 0.6533406352683461,
+      "confusion_matrix": [
+        [
+          169,
+          29,
+          66,
+          5,
+          26,
+          63,
+          60,
+          42
+        ],
+        [
+          49,
+          169,
+          79,
+          5,
+          40,
+          78,
+          24,
+          17
+        ],
+        [
+          20,
+          36,
+          193,
+          10,
+          27,
+          115,
+          25,
+          13
+        ],
+        [
+          63,
+          33,
+          60,
+          139,
+          21,
+          79,
+          14,
+          55
+        ],
+        [
+          36,
+          9,
+          92,
+          8,
+          120,
+          143,
+          45,
+          19
+        ],
+        [
+          36,
+          21,
+          107,
+          4,
+          53,
+          182,
+          13,
+          19
+        ],
+        [
+          37,
+          21,
+          62,
+          6,
+          54,
+          80,
+          193,
+          10
+        ],
+        [
+          49,
+          20,
+          96,
+          8,
+          33,
+          56,
+          30,
+          166
+        ]
+      ],
+      "per_class": {
+        "Agelaius_phoeniceus": {
+          "label": 0,
+          "support": 460,
+          "precision": 0.3681917211328976,
+          "recall": 0.3673913043478261,
+          "f1": 0.36779107725788907
+        },
+        "Cardinalis_cardinalis": {
+          "label": 1,
+          "support": 461,
+          "precision": 0.5,
+          "recall": 0.3665943600867679,
+          "f1": 0.4230287859824781
+        },
+        "Certhia_americana": {
+          "label": 2,
+          "support": 439,
+          "precision": 0.2556291390728477,
+          "recall": 0.4396355353075171,
+          "f1": 0.3232830820770519
+        },
+        "Corvus_brachyrhynchos": {
+          "label": 3,
+          "support": 464,
+          "precision": 0.7513513513513513,
+          "recall": 0.2995689655172414,
+          "f1": 0.4283513097072419
+        },
+        "Setophaga_aestiva": {
+          "label": 4,
+          "support": 472,
+          "precision": 0.32085561497326204,
+          "recall": 0.2542372881355932,
+          "f1": 0.28368794326241137
+        },
+        "Setophaga_ruticilla": {
+          "label": 5,
+          "support": 435,
+          "precision": 0.228643216080402,
+          "recall": 0.41839080459770117,
+          "f1": 0.2956945572705118
+        },
+        "Spinus_tristis": {
+          "label": 6,
+          "support": 463,
+          "precision": 0.4777227722772277,
+          "recall": 0.4168466522678186,
+          "f1": 0.44521337946943484
+        },
+        "Turdus_migratorius": {
+          "label": 7,
+          "support": 458,
+          "precision": 0.4868035190615836,
+          "recall": 0.3624454148471616,
+          "f1": 0.41551939924906134
+        }
+      }
+    },
+    "recording_level": {
+      "samples": 480,
+      "accuracy": 0.5770833333333333,
+      "balanced_accuracy": 0.5770833333333334,
+      "macro_precision": 0.632189891928088,
+      "macro_recall": 0.5770833333333334,
+      "macro_f1": 0.5903385083458288,
+      "weighted_f1": 0.5903385083458287,
+      "top_3_accuracy": 0.8479166666666667,
+      "confusion_matrix": [
+        [
+          35,
+          2,
+          5,
+          0,
+          0,
+          8,
+          6,
+          4
+        ],
+        [
+          2,
+          41,
+          4,
+          1,
+          1,
+          9,
+          2,
+          0
+        ],
+        [
+          2,
+          2,
+          37,
+          1,
+          3,
+          11,
+          2,
+          2
+        ],
+        [
+          5,
+          1,
+          5,
+          35,
+          2,
+          7,
+          0,
+          5
+        ],
+        [
+          2,
+          0,
+          9,
+          1,
+          21,
+          24,
+          3,
+          0
+        ],
+        [
+          4,
+          1,
+          14,
+          1,
+          4,
+          32,
+          1,
+          3
+        ],
+        [
+          4,
+          1,
+          1,
+          0,
+          3,
+          10,
+          41,
+          0
+        ],
+        [
+          5,
+          1,
+          9,
+          0,
+          5,
+          4,
+          1,
+          35
+        ]
+      ],
+      "per_class": {
+        "Agelaius_phoeniceus": {
+          "label": 0,
+          "support": 60,
+          "precision": 0.5932203389830508,
+          "recall": 0.5833333333333334,
+          "f1": 0.5882352941176471
+        },
+        "Cardinalis_cardinalis": {
+          "label": 1,
+          "support": 60,
+          "precision": 0.8367346938775511,
+          "recall": 0.6833333333333333,
+          "f1": 0.7522935779816514
+        },
+        "Certhia_americana": {
+          "label": 2,
+          "support": 60,
+          "precision": 0.44047619047619047,
+          "recall": 0.6166666666666667,
+          "f1": 0.513888888888889
+        },
+        "Corvus_brachyrhynchos": {
+          "label": 3,
+          "support": 60,
+          "precision": 0.8974358974358975,
+          "recall": 0.5833333333333334,
+          "f1": 0.7070707070707071
+        },
+        "Setophaga_aestiva": {
+          "label": 4,
+          "support": 60,
+          "precision": 0.5384615384615384,
+          "recall": 0.35,
+          "f1": 0.4242424242424242
+        },
+        "Setophaga_ruticilla": {
+          "label": 5,
+          "support": 60,
+          "precision": 0.3047619047619048,
+          "recall": 0.5333333333333333,
+          "f1": 0.3878787878787879
+        },
+        "Spinus_tristis": {
+          "label": 6,
+          "support": 60,
+          "precision": 0.7321428571428571,
+          "recall": 0.6833333333333333,
+          "f1": 0.706896551724138
+        },
+        "Turdus_migratorius": {
+          "label": 7,
+          "support": 60,
+          "precision": 0.7142857142857143,
+          "recall": 0.5833333333333334,
+          "f1": 0.6422018348623854
+        }
+      }
+    }
+  },
+  "db3v": {
+    "dataset_dir": "src\\dataset_processing\\output\\LogMel_DB3V_external_split_20shot_8class",
+    "inference": {
+      "samples": 61280,
+      "values": 152954880,
+      "clipped_low": 0,
+      "clipped_high": 62,
+      "input_saturation_fraction": 4.053482961772779e-07,
+      "inference_seconds": 5.444107100367546,
+      "samples_per_second": 11256.207651730956
+    },
+    "regions": {
+      "1": {
+        "recordings": 3982,
+        "source_recordings": 489,
+        "inference": {
+          "samples": 31856,
+          "values": 79512576,
+          "clipped_low": 0,
+          "clipped_high": 16,
+          "input_saturation_fraction": 2.0122602995531171e-07,
+          "inference_seconds": 3.0845385007560253,
+          "samples_per_second": 10327.638961936134
+        },
+        "slice_level": {
+          "samples": 31856,
+          "accuracy": 0.46945630336514316,
+          "balanced_accuracy": 0.44860122395010427,
+          "macro_precision": 0.43114575931459237,
+          "macro_recall": 0.44860122395010427,
+          "macro_f1": 0.37900589690949305,
+          "weighted_f1": 0.5205892887419318,
+          "top_3_accuracy": 0.7088146659969864,
+          "confusion_matrix": [
+            [
+              4774,
+              365,
+              633,
+              367,
+              824,
+              741,
+              723,
+              917
+            ],
+            [
+              793,
+              1688,
+              339,
+              74,
+              414,
+              574,
+              316,
+              386
+            ],
+            [
+              60,
+              72,
+              721,
+              8,
+              185,
+              327,
+              170,
+              129
+            ],
+            [
+              448,
+              74,
+              634,
+              1921,
+              152,
+              394,
+              234,
+              279
+            ],
+            [
+              326,
+              163,
+              585,
+              33,
+              1655,
+              1060,
+              507,
+              191
+            ],
+            [
+              16,
+              6,
+              42,
+              0,
+              28,
+              113,
+              28,
+              7
+            ],
+            [
+              48,
+              3,
+              24,
+              7,
+              17,
+              10,
+              87,
+              12
+            ],
+            [
+              795,
+              296,
+              507,
+              93,
+              448,
+              565,
+              452,
+              3996
+            ]
+          ],
+          "per_class": {
+            "Agelaius_phoeniceus": {
+              "label": 0,
+              "support": 9344,
+              "precision": 0.6575757575757576,
+              "recall": 0.510916095890411,
+              "f1": 0.5750421585160203
+            },
+            "Cardinalis_cardinalis": {
+              "label": 1,
+              "support": 4584,
+              "precision": 0.6329208848893888,
+              "recall": 0.3682373472949389,
+              "f1": 0.4655909529720038
+            },
+            "Certhia_americana": {
+              "label": 2,
+              "support": 1672,
+              "precision": 0.20688665710186513,
+              "recall": 0.4312200956937799,
+              "f1": 0.27961993407019586
+            },
+            "Corvus_brachyrhynchos": {
+              "label": 3,
+              "support": 4136,
+              "precision": 0.7674790251697963,
+              "recall": 0.46445841392649906,
+              "f1": 0.5787016116885073
+            },
+            "Setophaga_aestiva": {
+              "label": 4,
+              "support": 4520,
+              "precision": 0.4445339779747515,
+              "recall": 0.3661504424778761,
+              "f1": 0.4015528327065389
+            },
+            "Setophaga_ruticilla": {
+              "label": 5,
+              "support": 240,
+              "precision": 0.029862579281183934,
+              "recall": 0.4708333333333333,
+              "f1": 0.05616302186878727
+            },
+            "Spinus_tristis": {
+              "label": 6,
+              "support": 208,
+              "precision": 0.03456495828367104,
+              "recall": 0.4182692307692308,
+              "f1": 0.06385321100917431
+            },
+            "Turdus_migratorius": {
+              "label": 7,
+              "support": 7152,
+              "precision": 0.6753422342403245,
+              "recall": 0.5587248322147651,
+              "f1": 0.6115234524447166
+            }
+          }
+        },
+        "recording_level": {
+          "samples": 3982,
+          "accuracy": 0.700652938221999,
+          "balanced_accuracy": 0.6934586624044645,
+          "macro_precision": 0.6051441286448805,
+          "macro_recall": 0.6934586624044645,
+          "macro_f1": 0.5729406167533951,
+          "weighted_f1": 0.7410363523546373,
+          "top_3_accuracy": 0.9128578603716725,
+          "confusion_matrix": [
+            [
+              867,
+              8,
+              23,
+              19,
+              57,
+              46,
+              65,
+              83
+            ],
+            [
+              56,
+              384,
+              16,
+              1,
+              18,
+              43,
+              24,
+              31
+            ],
+            [
+              1,
+              1,
+              145,
+              0,
+              15,
+              25,
+              15,
+              7
+            ],
+            [
+              37,
+              0,
+              51,
+              376,
+              4,
+              11,
+              25,
+              13
+            ],
+            [
+              27,
+              6,
+              35,
+              1,
+              265,
+              154,
+              64,
+              13
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              25,
+              4,
+              0
+            ],
+            [
+              6,
+              0,
+              2,
+              0,
+              1,
+              1,
+              16,
+              0
+            ],
+            [
+              57,
+              14,
+              16,
+              9,
+              24,
+              21,
+              41,
+              712
+            ]
+          ],
+          "per_class": {
+            "Agelaius_phoeniceus": {
+              "label": 0,
+              "support": 1168,
+              "precision": 0.8249286393910561,
+              "recall": 0.7422945205479452,
+              "f1": 0.7814330779630463
+            },
+            "Cardinalis_cardinalis": {
+              "label": 1,
+              "support": 573,
+              "precision": 0.9297820823244553,
+              "recall": 0.6701570680628273,
+              "f1": 0.7789046653144017
+            },
+            "Certhia_americana": {
+              "label": 2,
+              "support": 209,
+              "precision": 0.5034722222222222,
+              "recall": 0.69377990430622,
+              "f1": 0.5835010060362174
+            },
+            "Corvus_brachyrhynchos": {
+              "label": 3,
+              "support": 517,
+              "precision": 0.9261083743842364,
+              "recall": 0.7272727272727273,
+              "f1": 0.8147345612134345
+            },
+            "Setophaga_aestiva": {
+              "label": 4,
+              "support": 565,
+              "precision": 0.6883116883116883,
+              "recall": 0.4690265486725664,
+              "f1": 0.5578947368421053
+            },
+            "Setophaga_ruticilla": {
+              "label": 5,
+              "support": 30,
+              "precision": 0.07668711656441718,
+              "recall": 0.8333333333333334,
+              "f1": 0.1404494382022472
+            },
+            "Spinus_tristis": {
+              "label": 6,
+              "support": 26,
+              "precision": 0.06299212598425197,
+              "recall": 0.6153846153846154,
+              "f1": 0.11428571428571428
+            },
+            "Turdus_migratorius": {
+              "label": 7,
+              "support": 894,
+              "precision": 0.8288707799767171,
+              "recall": 0.796420581655481,
+              "f1": 0.8123217341699942
+            }
+          }
+        },
+        "source_recording_level": {
+          "samples": 489,
+          "accuracy": 0.7280163599182005,
+          "balanced_accuracy": 0.6911908859748666,
+          "macro_precision": 0.6264657898155503,
+          "macro_recall": 0.6911908859748666,
+          "macro_f1": 0.5917364814680508,
+          "weighted_f1": 0.7645787655976198,
+          "top_3_accuracy": 0.9366053169734151,
+          "confusion_matrix": [
+            [
+              102,
+              0,
+              3,
+              0,
+              4,
+              3,
+              6,
+              7
+            ],
+            [
+              4,
+              53,
+              3,
+              0,
+              1,
+              7,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              32,
+              0,
+              5,
+              2,
+              2,
+              1
+            ],
+            [
+              7,
+              0,
+              6,
+              58,
+              1,
+              1,
+              3,
+              1
+            ],
+            [
+              3,
+              0,
+              6,
+              0,
+              28,
+              20,
+              8,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              3,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              9,
+              2,
+              4,
+              1,
+              3,
+              4,
+              1,
+              79
+            ]
+          ],
+          "per_class": {
+            "Agelaius_phoeniceus": {
+              "label": 0,
+              "support": 125,
+              "precision": 0.8095238095238095,
+              "recall": 0.816,
+              "f1": 0.8127490039840637
+            },
+            "Cardinalis_cardinalis": {
+              "label": 1,
+              "support": 70,
+              "precision": 0.9636363636363636,
+              "recall": 0.7571428571428571,
+              "f1": 0.848
+            },
+            "Certhia_americana": {
+              "label": 2,
+              "support": 42,
+              "precision": 0.5925925925925926,
+              "recall": 0.7619047619047619,
+              "f1": 0.6666666666666666
+            },
+            "Corvus_brachyrhynchos": {
+              "label": 3,
+              "support": 77,
+              "precision": 0.9830508474576272,
+              "recall": 0.7532467532467533,
+              "f1": 0.8529411764705883
+            },
+            "Setophaga_aestiva": {
+              "label": 4,
+              "support": 66,
+              "precision": 0.6666666666666666,
+              "recall": 0.42424242424242425,
+              "f1": 0.5185185185185185
+            },
+            "Setophaga_ruticilla": {
+              "label": 5,
+              "support": 4,
+              "precision": 0.075,
+              "recall": 0.75,
+              "f1": 0.13636363636363635
+            },
+            "Spinus_tristis": {
+              "label": 6,
+              "support": 2,
+              "precision": 0.043478260869565216,
+              "recall": 0.5,
+              "f1": 0.08
+            },
+            "Turdus_migratorius": {
+              "label": 7,
+              "support": 103,
+              "precision": 0.8777777777777778,
+              "recall": 0.7669902912621359,
+              "f1": 0.8186528497409326
+            }
+          }
+        }
+      },
+      "2": {
+        "recordings": 25,
+        "source_recordings": 3,
+        "inference": {
+          "samples": 200,
+          "values": 499200,
+          "clipped_low": 0,
+          "clipped_high": 0,
+          "input_saturation_fraction": 0.0,
+          "inference_seconds": 0.02188619994558394,
+          "samples_per_second": 9138.178418239058
+        },
+        "slice_level": {
+          "samples": 200,
+          "accuracy": 0.425,
+          "balanced_accuracy": 0.053125,
+          "macro_precision": 0.125,
+          "macro_recall": 0.053125,
+          "macro_f1": 0.07456140350877193,
+          "weighted_f1": 0.5964912280701754,
+          "top_3_accuracy": 0.61,
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              19,
+              85,
+              27,
+              1,
+              17,
+              19,
+              17,
+              15
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "per_class": {
+            "Agelaius_phoeniceus": {
+              "label": 0,
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "Cardinalis_cardinalis": {
+              "label": 1,
+              "support": 200,
+              "precision": 1.0,
+              "recall": 0.425,
+              "f1": 0.5964912280701754
+            },
+            "Certhia_americana": {
+              "label": 2,
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "Corvus_brachyrhynchos": {
+              "label": 3,
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "Setophaga_aestiva": {
+              "label": 4,
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "Setophaga_ruticilla": {
+              "label": 5,
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "Spinus_tristis": {
+              "label": 6,
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "Turdus_migratorius": {
+              "label": 7,
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          }
+        },
+        "recording_level": {
+          "samples": 25,
+          "accuracy": 0.88,
+          "balanced_accuracy": 0.11,
+          "macro_precision": 0.125,
+          "macro_recall": 0.11,
+          "macro_f1": 0.11702127659574468,
+          "weighted_f1": 0.9361702127659575,
+          "top_3_accuracy": 0.96,
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              22,
+              1,
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "per_class": {
+            "Agelaius_phoeniceus": {
+              "label": 0,
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "Cardinalis_cardinalis": {
+              "label": 1,
+              "support": 25,
+              "precision": 1.0,
+              "recall": 0.88,
+              "f1": 0.9361702127659575
+            },
+            "Certhia_americana": {
+              "label": 2,
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "Corvus_brachyrhynchos": {
+              "label": 3,
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "Setophaga_aestiva": {
+              "label": 4,
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "Setophaga_ruticilla": {
+              "label": 5,
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "Spinus_tristis": {
+              "label": 6,
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "Turdus_migratorius": {
+              "label": 7,
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          }
+        },
+        "source_recording_level": {
+          "samples": 3,
+          "accuracy": 0.6666666666666666,
+          "balanced_accuracy": 0.08333333333333333,
+          "macro_precision": 0.125,
+          "macro_recall": 0.08333333333333333,
+          "macro_f1": 0.1,
+          "weighted_f1": 0.8000000000000002,
+          "top_3_accuracy": 1.0,
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "per_class": {
+            "Agelaius_phoeniceus": {
+              "label": 0,
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "Cardinalis_cardinalis": {
+              "label": 1,
+              "support": 3,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8
+            },
+            "Certhia_americana": {
+              "label": 2,
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "Corvus_brachyrhynchos": {
+              "label": 3,
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "Setophaga_aestiva": {
+              "label": 4,
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "Setophaga_ruticilla": {
+              "label": 5,
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "Spinus_tristis": {
+              "label": 6,
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "Turdus_migratorius": {
+              "label": 7,
+              "support": 0,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          }
+        }
+      },
+      "3": {
+        "recordings": 3653,
+        "source_recordings": 478,
+        "inference": {
+          "samples": 29224,
+          "values": 72943104,
+          "clipped_low": 0,
+          "clipped_high": 46,
+          "input_saturation_fraction": 6.306284964237332e-07,
+          "inference_seconds": 2.337682399665937,
+          "samples_per_second": 12501.270490882856
+        },
+        "slice_level": {
+          "samples": 29224,
+          "accuracy": 0.4224952094169176,
+          "balanced_accuracy": 0.4339421012429635,
+          "macro_precision": 0.40503647954147015,
+          "macro_recall": 0.4339421012429635,
+          "macro_f1": 0.3682543353545056,
+          "weighted_f1": 0.4643714267395603,
+          "top_3_accuracy": 0.674548316452231,
+          "confusion_matrix": [
+            [
+              2725,
+              349,
+              586,
+              135,
+              396,
+              702,
+              469,
+              326
+            ],
+            [
+              846,
+              3293,
+              1019,
+              321,
+              652,
+              1658,
+              471,
+              724
+            ],
+            [
+              11,
+              0,
+              131,
+              0,
+              8,
+              22,
+              32,
+              4
+            ],
+            [
+              199,
+              87,
+              337,
+              1183,
+              74,
+              311,
+              139,
+              134
+            ],
+            [
+              266,
+              52,
+              214,
+              48,
+              382,
+              326,
+              167,
+              57
+            ],
+            [
+              303,
+              124,
+              918,
+              48,
+              384,
+              1512,
+              241,
+              166
+            ],
+            [
+              217,
+              97,
+              100,
+              32,
+              171,
+              110,
+              439,
+              42
+            ],
+            [
+              554,
+              328,
+              352,
+              88,
+              556,
+              495,
+              409,
+              2682
+            ]
+          ],
+          "per_class": {
+            "Agelaius_phoeniceus": {
+              "label": 0,
+              "support": 5688,
+              "precision": 0.5321226322983792,
+              "recall": 0.4790787623066104,
+              "f1": 0.5042094550837265
+            },
+            "Cardinalis_cardinalis": {
+              "label": 1,
+              "support": 8984,
+              "precision": 0.7605080831408776,
+              "recall": 0.3665405164737311,
+              "f1": 0.49466726753793006
+            },
+            "Certhia_americana": {
+              "label": 2,
+              "support": 208,
+              "precision": 0.035821711785616626,
+              "recall": 0.6298076923076923,
+              "f1": 0.06778783958602845
+            },
+            "Corvus_brachyrhynchos": {
+              "label": 3,
+              "support": 2464,
+              "precision": 0.6377358490566037,
+              "recall": 0.48011363636363635,
+              "f1": 0.5478119935170178
+            },
+            "Setophaga_aestiva": {
+              "label": 4,
+              "support": 1512,
+              "precision": 0.14563476934807473,
+              "recall": 0.2526455026455027,
+              "f1": 0.18476420798065296
+            },
+            "Setophaga_ruticilla": {
+              "label": 5,
+              "support": 3696,
+              "precision": 0.29439252336448596,
+              "recall": 0.4090909090909091,
+              "f1": 0.34239130434782605
+            },
+            "Spinus_tristis": {
+              "label": 6,
+              "support": 1208,
+              "precision": 0.1854668356569497,
+              "recall": 0.36341059602649006,
+              "f1": 0.2455944055944056
+            },
+            "Turdus_migratorius": {
+              "label": 7,
+              "support": 5464,
+              "precision": 0.6486094316807739,
+              "recall": 0.4908491947291362,
+              "f1": 0.5588082091884571
+            }
+          }
+        },
+        "recording_level": {
+          "samples": 3653,
+          "accuracy": 0.6693128935121818,
+          "balanced_accuracy": 0.6747670626316131,
+          "macro_precision": 0.5886858142453285,
+          "macro_recall": 0.6747670626316131,
+          "macro_f1": 0.5735974397853462,
+          "weighted_f1": 0.7026954571435072,
+          "top_3_accuracy": 0.8672324117163975,
+          "confusion_matrix": [
+            [
+              518,
+              12,
+              49,
+              1,
+              14,
+              45,
+              62,
+              10
+            ],
+            [
+              41,
+              743,
+              71,
+              12,
+              28,
+              149,
+              42,
+              37
+            ],
+            [
+              0,
+              0,
+              25,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              11,
+              2,
+              22,
+              230,
+              0,
+              17,
+              14,
+              12
+            ],
+            [
+              36,
+              1,
+              19,
+              0,
+              68,
+              42,
+              20,
+              3
+            ],
+            [
+              21,
+              4,
+              72,
+              1,
+              30,
+              307,
+              22,
+              5
+            ],
+            [
+              28,
+              4,
+              2,
+              0,
+              19,
+              6,
+              90,
+              2
+            ],
+            [
+              33,
+              35,
+              10,
+              1,
+              54,
+              31,
+              55,
+              464
+            ]
+          ],
+          "per_class": {
+            "Agelaius_phoeniceus": {
+              "label": 0,
+              "support": 711,
+              "precision": 0.752906976744186,
+              "recall": 0.7285513361462729,
+              "f1": 0.740528949249464
+            },
+            "Cardinalis_cardinalis": {
+              "label": 1,
+              "support": 1123,
+              "precision": 0.9275905118601748,
+              "recall": 0.661620658949243,
+              "f1": 0.7723492723492723
+            },
+            "Certhia_americana": {
+              "label": 2,
+              "support": 26,
+              "precision": 0.09259259259259259,
+              "recall": 0.9615384615384616,
+              "f1": 0.1689189189189189
+            },
+            "Corvus_brachyrhynchos": {
+              "label": 3,
+              "support": 308,
+              "precision": 0.9387755102040817,
+              "recall": 0.7467532467532467,
+              "f1": 0.8318264014466545
+            },
+            "Setophaga_aestiva": {
+              "label": 4,
+              "support": 189,
+              "precision": 0.3177570093457944,
+              "recall": 0.35978835978835977,
+              "f1": 0.3374689826302729
+            },
+            "Setophaga_ruticilla": {
+              "label": 5,
+              "support": 462,
+              "precision": 0.5142378559463987,
+              "recall": 0.6645021645021645,
+              "f1": 0.5797922568460813
+            },
+            "Spinus_tristis": {
+              "label": 6,
+              "support": 151,
+              "precision": 0.29508196721311475,
+              "recall": 0.5960264900662252,
+              "f1": 0.3947368421052632
+            },
+            "Turdus_migratorius": {
+              "label": 7,
+              "support": 683,
+              "precision": 0.8705440900562852,
+              "recall": 0.6793557833089312,
+              "f1": 0.763157894736842
+            }
+          }
+        },
+        "source_recording_level": {
+          "samples": 478,
+          "accuracy": 0.694560669456067,
+          "balanced_accuracy": 0.7199094055791183,
+          "macro_precision": 0.6302826017084069,
+          "macro_recall": 0.7199094055791183,
+          "macro_f1": 0.6162350996598669,
+          "weighted_f1": 0.725999904596487,
+          "top_3_accuracy": 0.8661087866108786,
+          "confusion_matrix": [
+            [
+              63,
+              1,
+              6,
+              0,
+              2,
+              7,
+              9,
+              1
+            ],
+            [
+              6,
+              103,
+              10,
+              2,
+              3,
+              25,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              3,
+              42,
+              0,
+              1,
+              4,
+              1
+            ],
+            [
+              1,
+              0,
+              2,
+              0,
+              13,
+              8,
+              3,
+              0
+            ],
+            [
+              4,
+              0,
+              6,
+              0,
+              2,
+              39,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              4,
+              1,
+              17,
+              0
+            ],
+            [
+              5,
+              2,
+              1,
+              0,
+              7,
+              7,
+              6,
+              51
+            ]
+          ],
+          "per_class": {
+            "Agelaius_phoeniceus": {
+              "label": 0,
+              "support": 89,
+              "precision": 0.7590361445783133,
+              "recall": 0.7078651685393258,
+              "f1": 0.7325581395348838
+            },
+            "Cardinalis_cardinalis": {
+              "label": 1,
+              "support": 150,
+              "precision": 0.9716981132075472,
+              "recall": 0.6866666666666666,
+              "f1": 0.8046875
+            },
+            "Certhia_americana": {
+              "label": 2,
+              "support": 4,
+              "precision": 0.125,
+              "recall": 1.0,
+              "f1": 0.2222222222222222
+            },
+            "Corvus_brachyrhynchos": {
+              "label": 3,
+              "support": 52,
+              "precision": 0.9545454545454546,
+              "recall": 0.8076923076923077,
+              "f1": 0.875
+            },
+            "Setophaga_aestiva": {
+              "label": 4,
+              "support": 27,
+              "precision": 0.41935483870967744,
+              "recall": 0.48148148148148145,
+              "f1": 0.4482758620689655
+            },
+            "Setophaga_ruticilla": {
+              "label": 5,
+              "support": 52,
+              "precision": 0.4431818181818182,
+              "recall": 0.75,
+              "f1": 0.5571428571428572
+            },
+            "Spinus_tristis": {
+              "label": 6,
+              "support": 25,
+              "precision": 0.425,
+              "recall": 0.68,
+              "f1": 0.5230769230769231
+            },
+            "Turdus_migratorius": {
+              "label": 7,
+              "support": 79,
+              "precision": 0.9444444444444444,
+              "recall": 0.6455696202531646,
+              "f1": 0.7669172932330827
+            }
+          }
+        }
+      }
+    },
+    "pooled": {
+      "recordings": 7660,
+      "source_recordings": 970,
+      "slice_level": {
+        "samples": 61280,
+        "accuracy": 0.4469157963446475,
+        "balanced_accuracy": 0.4302087088430482,
+        "macro_precision": 0.4279534888455551,
+        "macro_recall": 0.4302087088430482,
+        "macro_f1": 0.39048974788021634,
+        "weighted_f1": 0.4837171553863152,
+        "top_3_accuracy": 0.6921507832898173,
+        "confusion_matrix": [
+          [
+            7499,
+            714,
+            1219,
+            502,
+            1220,
+            1443,
+            1192,
+            1243
+          ],
+          [
+            1658,
+            5066,
+            1385,
+            396,
+            1083,
+            2251,
+            804,
+            1125
+          ],
+          [
+            71,
+            72,
+            852,
+            8,
+            193,
+            349,
+            202,
+            133
+          ],
+          [
+            647,
+            161,
+            971,
+            3104,
+            226,
+            705,
+            373,
+            413
+          ],
+          [
+            592,
+            215,
+            799,
+            81,
+            2037,
+            1386,
+            674,
+            248
+          ],
+          [
+            319,
+            130,
+            960,
+            48,
+            412,
+            1625,
+            269,
+            173
+          ],
+          [
+            265,
+            100,
+            124,
+            39,
+            188,
+            120,
+            526,
+            54
+          ],
+          [
+            1349,
+            624,
+            859,
+            181,
+            1004,
+            1060,
+            861,
+            6678
+          ]
+        ],
+        "per_class": {
+          "Agelaius_phoeniceus": {
+            "label": 0,
+            "support": 15032,
+            "precision": 0.604758064516129,
+            "recall": 0.4988690792974987,
+            "f1": 0.5467337416156314
+          },
+          "Cardinalis_cardinalis": {
+            "label": 1,
+            "support": 13768,
+            "precision": 0.7153346512284665,
+            "recall": 0.3679546775130738,
+            "f1": 0.485947242206235
+          },
+          "Certhia_americana": {
+            "label": 2,
+            "support": 1880,
+            "precision": 0.11884502720044636,
+            "recall": 0.4531914893617021,
+            "f1": 0.18830810034257928
+          },
+          "Corvus_brachyrhynchos": {
+            "label": 3,
+            "support": 6600,
+            "precision": 0.7120899288827712,
+            "recall": 0.4703030303030303,
+            "f1": 0.5664750433433707
+          },
+          "Setophaga_aestiva": {
+            "label": 4,
+            "support": 6032,
+            "precision": 0.3201320132013201,
+            "recall": 0.33769893899204245,
+            "f1": 0.32868091972569585
+          },
+          "Setophaga_ruticilla": {
+            "label": 5,
+            "support": 3936,
+            "precision": 0.18178767199910503,
+            "recall": 0.41285569105691056,
+            "f1": 0.25242718446601936
+          },
+          "Spinus_tristis": {
+            "label": 6,
+            "support": 1416,
+            "precision": 0.10732503570699857,
+            "recall": 0.3714689265536723,
+            "f1": 0.16653474750672786
+          },
+          "Turdus_migratorius": {
+            "label": 7,
+            "support": 12616,
+            "precision": 0.6633555180292043,
+            "recall": 0.5293278376664553,
+            "f1": 0.5888110038354715
+          }
+        }
+      },
+      "recording_level": {
+        "samples": 7660,
+        "accuracy": 0.6862924281984334,
+        "balanced_accuracy": 0.6654637615711539,
+        "macro_precision": 0.6137244654952149,
+        "macro_recall": 0.6654637615711539,
+        "macro_f1": 0.6041421286807911,
+        "weighted_f1": 0.712267010726428,
+        "top_3_accuracy": 0.8912532637075719,
+        "confusion_matrix": [
+          [
+            1385,
+            20,
+            72,
+            20,
+            71,
+            91,
+            127,
+            93
+          ],
+          [
+            97,
+            1149,
+            88,
+            13,
+            47,
+            193,
+            66,
+            68
+          ],
+          [
+            1,
+            1,
+            170,
+            0,
+            16,
+            25,
+            15,
+            7
+          ],
+          [
+            48,
+            2,
+            73,
+            606,
+            4,
+            28,
+            39,
+            25
+          ],
+          [
+            63,
+            7,
+            54,
+            1,
+            333,
+            196,
+            84,
+            16
+          ],
+          [
+            21,
+            4,
+            72,
+            1,
+            31,
+            332,
+            26,
+            5
+          ],
+          [
+            34,
+            4,
+            4,
+            0,
+            20,
+            7,
+            106,
+            2
+          ],
+          [
+            90,
+            49,
+            26,
+            10,
+            78,
+            52,
+            96,
+            1176
+          ]
+        ],
+        "per_class": {
+          "Agelaius_phoeniceus": {
+            "label": 0,
+            "support": 1879,
+            "precision": 0.7964347326049454,
+            "recall": 0.7370941990420437,
+            "f1": 0.765616362631288
+          },
+          "Cardinalis_cardinalis": {
+            "label": 1,
+            "support": 1721,
+            "precision": 0.9296116504854369,
+            "recall": 0.6676350958744915,
+            "f1": 0.7771389922218465
+          },
+          "Certhia_americana": {
+            "label": 2,
+            "support": 235,
+            "precision": 0.3041144901610018,
+            "recall": 0.723404255319149,
+            "f1": 0.4282115869017633
+          },
+          "Corvus_brachyrhynchos": {
+            "label": 3,
+            "support": 825,
+            "precision": 0.9308755760368663,
+            "recall": 0.7345454545454545,
+            "f1": 0.8211382113821137
+          },
+          "Setophaga_aestiva": {
+            "label": 4,
+            "support": 754,
+            "precision": 0.555,
+            "recall": 0.4416445623342175,
+            "f1": 0.49187592319054657
+          },
+          "Setophaga_ruticilla": {
+            "label": 5,
+            "support": 492,
+            "precision": 0.3593073593073593,
+            "recall": 0.6747967479674797,
+            "f1": 0.4689265536723164
+          },
+          "Spinus_tristis": {
+            "label": 6,
+            "support": 177,
+            "precision": 0.18962432915921287,
+            "recall": 0.5988700564971752,
+            "f1": 0.28804347826086957
+          },
+          "Turdus_migratorius": {
+            "label": 7,
+            "support": 1577,
+            "precision": 0.8448275862068966,
+            "recall": 0.74571972098922,
+            "f1": 0.7921859211855844
+          }
+        }
+      },
+      "source_recording_level": {
+        "samples": 970,
+        "accuracy": 0.711340206185567,
+        "balanced_accuracy": 0.7011454133579131,
+        "macro_precision": 0.6529993212015821,
+        "macro_recall": 0.7011454133579131,
+        "macro_f1": 0.6439867718278501,
+        "weighted_f1": 0.7351834082897842,
+        "top_3_accuracy": 0.9020618556701031,
+        "confusion_matrix": [
+          [
+            165,
+            1,
+            9,
+            0,
+            6,
+            10,
+            15,
+            8
+          ],
+          [
+            10,
+            158,
+            13,
+            2,
+            4,
+            33,
+            1,
+            2
+          ],
+          [
+            0,
+            0,
+            36,
+            0,
+            5,
+            2,
+            2,
+            1
+          ],
+          [
+            8,
+            0,
+            9,
+            100,
+            1,
+            2,
+            7,
+            2
+          ],
+          [
+            4,
+            0,
+            8,
+            0,
+            41,
+            28,
+            11,
+            1
+          ],
+          [
+            4,
+            0,
+            6,
+            0,
+            2,
+            42,
+            2,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            4,
+            1,
+            18,
+            0
+          ],
+          [
+            14,
+            4,
+            5,
+            1,
+            10,
+            11,
+            7,
+            130
+          ]
+        ],
+        "per_class": {
+          "Agelaius_phoeniceus": {
+            "label": 0,
+            "support": 214,
+            "precision": 0.7894736842105263,
+            "recall": 0.7710280373831776,
+            "f1": 0.7801418439716313
+          },
+          "Cardinalis_cardinalis": {
+            "label": 1,
+            "support": 223,
+            "precision": 0.9693251533742331,
+            "recall": 0.7085201793721974,
+            "f1": 0.8186528497409327
+          },
+          "Certhia_americana": {
+            "label": 2,
+            "support": 46,
+            "precision": 0.4186046511627907,
+            "recall": 0.782608695652174,
+            "f1": 0.5454545454545454
+          },
+          "Corvus_brachyrhynchos": {
+            "label": 3,
+            "support": 129,
+            "precision": 0.970873786407767,
+            "recall": 0.7751937984496124,
+            "f1": 0.8620689655172413
+          },
+          "Setophaga_aestiva": {
+            "label": 4,
+            "support": 93,
+            "precision": 0.5616438356164384,
+            "recall": 0.44086021505376344,
+            "f1": 0.4939759036144578
+          },
+          "Setophaga_ruticilla": {
+            "label": 5,
+            "support": 56,
+            "precision": 0.32558139534883723,
+            "recall": 0.75,
+            "f1": 0.454054054054054
+          },
+          "Spinus_tristis": {
+            "label": 6,
+            "support": 27,
+            "precision": 0.2857142857142857,
+            "recall": 0.6666666666666666,
+            "f1": 0.4
+          },
+          "Turdus_migratorius": {
+            "label": 7,
+            "support": 182,
+            "precision": 0.9027777777777778,
+            "recall": 0.7142857142857143,
+            "f1": 0.7975460122699387
+          }
+        }
+      }
+    }
+  },
+  "ssw": {
+    "dataset_dir": "src\\dataset_processing\\output\\LogMel_BirdSet_external_split_20shot_8class\\test",
+    "sample_specification": {
+      "protocol_id": "birdset_ssw_common_20shot_heldout_v1",
+      "scope": "common_20shot_heldout_197_recordings",
+      "dataset": "BirdSet SSW test_5s",
+      "source_split": "SSW test_5s shards 1-4",
+      "partition_rule": "Seed-42 grouped 20-shot support recordings are excluded. The nested 5-shot and 10-shot supports are therefore excluded too.",
+      "split_unit": "original long recording",
+      "split_seed": 42,
+      "maximum_support_scale_excluded": 20,
+      "recordings": 197,
+      "clips_5s": 18265,
+      "slices_1s": 91325,
+      "slices_per_clip": 5,
+      "sample_rate_hz": 16000,
+      "feature_type": "logmel",
+      "feature_shape": [
+        32,
+        40
+      ],
+      "classes": 8,
+      "globally_singleton_clips": 9626,
+      "sample_identity_sha256": "1f3a5982558abd0e7dbfe34556410719971b24ac60d29be0166226c892ec056e",
+      "dataset_dir": "src\\dataset_processing\\output\\LogMel_BirdSet_external_split_20shot_8class\\test",
+      "known_limitation": "Setophaga_ruticilla has only two target clips in the complete filtered SSW set; both belong to an excluded support recording, so this held-out partition has no positive clip for that class.",
+      "support_test_recording_overlap": 0
+    },
+    "inference": {
+      "samples": 91325,
+      "values": 227947200,
+      "clipped_low": 0,
+      "clipped_high": 4,
+      "input_saturation_fraction": 1.754792337874736e-08,
+      "inference_seconds": 7.448651698883623,
+      "samples_per_second": 12260.60818680614
+    },
+    "slice_level": {
+      "samples": 91325,
+      "top1_any_target_accuracy": 0.13277853818779087,
+      "top3_any_target_accuracy": 0.3488967971530249,
+      "per_class": {
+        "Agelaius_phoeniceus": {
+          "label": 0,
+          "support": 29245,
+          "top1_recall": 0.18167208069755514
+        },
+        "Cardinalis_cardinalis": {
+          "label": 1,
+          "support": 18205,
+          "top1_recall": 0.06833287558363087
+        },
+        "Certhia_americana": {
+          "label": 2,
+          "support": 875,
+          "top1_recall": 0.488
+        },
+        "Corvus_brachyrhynchos": {
+          "label": 3,
+          "support": 17835,
+          "top1_recall": 0.12032520325203253
+        },
+        "Setophaga_aestiva": {
+          "label": 4,
+          "support": 1590,
+          "top1_recall": 0.24213836477987422
+        },
+        "Setophaga_ruticilla": {
+          "label": 5,
+          "support": 0,
+          "top1_recall": null
+        },
+        "Spinus_tristis": {
+          "label": 6,
+          "support": 13385,
+          "top1_recall": 0.13134105341800523
+        },
+        "Turdus_migratorius": {
+          "label": 7,
+          "support": 15280,
+          "top1_recall": 0.05582460732984293
+        }
+      }
+    },
+    "clip_level": {
+      "samples": 18265,
+      "top1_any_target_accuracy": 0.14525047905830824,
+      "top3_any_target_accuracy": 0.3872433616205858,
+      "per_class": {
+        "Agelaius_phoeniceus": {
+          "label": 0,
+          "support": 5849,
+          "top1_recall": 0.2073858779278509
+        },
+        "Cardinalis_cardinalis": {
+          "label": 1,
+          "support": 3641,
+          "top1_recall": 0.06179620983246361
+        },
+        "Certhia_americana": {
+          "label": 2,
+          "support": 175,
+          "top1_recall": 0.5257142857142857
+        },
+        "Corvus_brachyrhynchos": {
+          "label": 3,
+          "support": 3567,
+          "top1_recall": 0.14157555368657135
+        },
+        "Setophaga_aestiva": {
+          "label": 4,
+          "support": 318,
+          "top1_recall": 0.2861635220125786
+        },
+        "Setophaga_ruticilla": {
+          "label": 5,
+          "support": 0,
+          "top1_recall": null
+        },
+        "Spinus_tristis": {
+          "label": 6,
+          "support": 2677,
+          "top1_recall": 0.15427717594322002
+        },
+        "Turdus_migratorius": {
+          "label": 7,
+          "support": 3056,
+          "top1_recall": 0.037303664921465966
+        }
+      }
+    },
+    "globally_singleton_clip_level": {
+      "samples": 9626,
+      "accuracy": 0.12248078121753585,
+      "supported_macro_f1": 0.13720056488532406,
+      "supported_classes": [
+        "Agelaius_phoeniceus",
+        "Cardinalis_cardinalis",
+        "Certhia_americana",
+        "Corvus_brachyrhynchos",
+        "Setophaga_aestiva",
+        "Spinus_tristis",
+        "Turdus_migratorius"
+      ],
+      "confusion_matrix": [
+        [
+          459,
+          48,
+          1034,
+          92,
+          271,
+          696,
+          215,
+          23
+        ],
+        [
+          238,
+          98,
+          393,
+          74,
+          115,
+          454,
+          174,
+          87
+        ],
+        [
+          3,
+          0,
+          59,
+          0,
+          5,
+          37,
+          1,
+          5
+        ],
+        [
+          86,
+          6,
+          795,
+          237,
+          55,
+          732,
+          20,
+          15
+        ],
+        [
+          17,
+          0,
+          27,
+          4,
+          55,
+          5,
+          20,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          89,
+          2,
+          494,
+          23,
+          197,
+          458,
+          215,
+          5
+        ],
+        [
+          155,
+          18,
+          631,
+          21,
+          52,
+          449,
+          106,
+          56
+        ]
+      ]
+    }
+  }
+}

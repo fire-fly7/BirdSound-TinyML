@@ -1,8 +1,9 @@
-"""Train an N-class bird-call model from processed Xeno-canto MFCC features."""
+"""Train an N-class bird-call model from the active cohort or an explicit feature directory."""
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -16,6 +17,7 @@ from construct_model.BC_ResNet import create_model as create_bc_resnet
 from construct_model.CNN_Model import create_model as create_cnn
 from construct_model.DS_CNN_Model import create_model as create_ds_cnn
 from construct_model.MobileNetV2 import create_model as create_mobilenetv2
+from training_dataset_registry import load_profile,feature_dir
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
@@ -38,12 +40,19 @@ MODEL_FACTORIES = {
 def parse_arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=MODEL_FACTORIES, default="DS_CNN_Model")
-    parser.add_argument("--dataset-dir", type=Path, default=DEFAULT_DATASET_DIR)
-    parser.add_argument("--model-dir", type=Path, default=DEFAULT_MODEL_DIR)
+    parser.add_argument("--dataset-dir", type=Path)
+    parser.add_argument("--feature",choices=("LogMel","PCEN","MFCC"),default="MFCC")
+    parser.add_argument("--dataset-profile",default=None)
+    parser.add_argument("--model-dir", type=Path)
     parser.add_argument("--epochs", type=int, default=30)
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--patience", type=int, default=8)
-    return parser.parse_args()
+    args=parser.parse_args()
+    profile=load_profile(args.dataset_profile)
+    args.dataset_dir=args.dataset_dir or feature_dir(args.feature,profile)
+    args.model_dir=args.model_dir or (DEFAULT_MODEL_DIR if profile["dataset_id"]=="xeno8_legacy" else
+        REPOSITORY_ROOT/"exports"/(profile["dataset_id"]+"_baseline")/args.feature)
+    return args
 
 
 def load_data(
@@ -245,6 +254,10 @@ def main() -> None:
     arguments.model_dir.mkdir(parents=True, exist_ok=True)
     model_path = arguments.model_dir / f"{arguments.model}.h5"
     model.save(model_path)
+    from training_dataset_registry import dataset_dirs
+    from frontend_runtime import contract,write_contract
+    # This entry point trains raw features; record identity normalization explicitly.
+    write_contract(model_path,contract({arguments.feature:{"xeno":arguments.dataset_dir}},[arguments.feature]))
     (arguments.model_dir / f"{arguments.model}.labels.json").write_text(
         json.dumps(label_map, indent=2), encoding="utf-8"
     )
@@ -254,6 +267,15 @@ def main() -> None:
     (arguments.model_dir / f"{arguments.model}.validation.json").write_text(
         json.dumps(final_recording_metrics, indent=2), encoding="utf-8"
     )
+    manifest_path=arguments.dataset_dir/"split_manifest.json"
+    provenance={"dataset_dir":str(arguments.dataset_dir.resolve()),"feature_argument":arguments.feature,
+        "seed":42,"epochs_limit":arguments.epochs,"early_stopping":"val_recording_macro_f1",
+        "split_manifest_sha256":hashlib.sha256(manifest_path.read_bytes()).hexdigest() if manifest_path.exists() else None,
+        "model_sha256":hashlib.sha256(model_path.read_bytes()).hexdigest()}
+    if manifest_path.exists():
+        provenance["dataset_id"]=json.loads(manifest_path.read_text(encoding="utf-8")).get("dataset_id","legacy_unspecified")
+    (arguments.model_dir/f"{arguments.model}.provenance.json").write_text(
+        json.dumps(provenance,indent=2),encoding="utf-8")
     print(f"Saved {arguments.model}: {model_path}")
     print(f"Input shape: {model.input_shape}; output shape: {model.output_shape}")
     print(

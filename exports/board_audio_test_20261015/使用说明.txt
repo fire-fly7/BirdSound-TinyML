@@ -1,0 +1,16 @@
+﻿板端测试音频包
+
+格式：WAV、16 kHz、单声道、16-bit PCM，每段 1 秒（16000 个采样点）。
+共 192 段，八类各 24 段。quick_start_manifest.csv 为每类一段的快速测试清单。
+音频直接复制原始测试片段，未归一化、增益调整或降噪；全部 WAV 与 PCM 哈希已核对。
+
+这是现有回放测试集，不是 GIF 中七段原始录音。标签来自数据来源，未做逐段人工鸟声审核；用于功能/迁移一致性测试，不代表独立准确率基准。
+
+串口直传：需要串口模型固件（serial 应用）；当前 GIF_REPLAY 演示固件不接收音频。
+在服务器 LED_TEST 工程根目录运行（将路径改为解压后的实际位置）：
+python3 tools/serial_model_client.py --port /dev/ttyACM0 --timeout 20 audio-run --input /path/to/audio/Agelaius_phoeniceus/xeno_val_1094099_s0000.wav
+使用前关闭 VS Code 串口监听，避免多个读取器争抢回传。
+
+若用扬声器播放给麦克风，仍需麦克风采集固件与真实采集链路；声学播放结果与 UART PCM 直传不可混为同一测试条件。
+
+标签编号及顺序见 label_map.json。音频来源、源录音 ID、片段偏移与哈希见 manifest.csv。

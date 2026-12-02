@@ -1,0 +1,53 @@
+{
+  "revision": 2,
+  "channels": [
+    "LogMel",
+    "PCEN"
+  ],
+  "feature_specs": [
+    {
+      "kind": "LogMel",
+      "mel_bands": 40,
+      "coefficients": null,
+      "shape": [
+        32,
+        40
+      ],
+      "base_frontend_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2",
+      "revision": 1,
+      "sha256": "2ed11364ec8d1b8db6e03a60773565824be2a20bca4a6f0c4e15b2fcdb9db11d"
+    },
+    {
+      "kind": "PCENStateful",
+      "mel_bands": 40,
+      "coefficients": null,
+      "shape": [
+        32,
+        40
+      ],
+      "base_frontend_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2",
+      "revision": 2,
+      "state_policy": "carry_iir_delay_within_recording",
+      "gap_policy": "process_context_or_reset",
+      "stft_policy": "legacy_window_local_32_frames",
+      "initialization": "librosa_default_zi",
+      "sha256": "5236a2eeb7a611ce36285b724da176283d70bf0fbeb1a99d63bfa3d4e359f689"
+    }
+  ],
+  "normalization": [
+    [
+      -31.764488508851507,
+      14.305156862759398
+    ],
+    [
+      0.44741801367918127,
+      0.2916002467299787
+    ]
+  ],
+  "normalization_scope": "external to model; fitted on training only or explicit identity",
+  "calibration_domain": "model_input",
+  "pcen_boundary": "source/SSW original recording; DB3V physical 8-second file",
+  "stft_policy": "legacy window-local 32 frames; carry PCEN IIR state only",
+  "firmware_status": "requires frontend API v2 implementation and hardware validation",
+  "model_sha256": "fd216baba1987fb825bef5d5618ce5f8130ae21944d6912cdb3769fa4df976c9"
+}

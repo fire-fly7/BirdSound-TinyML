@@ -1,0 +1,89 @@
+{
+  "strict_int8": true,
+  "frontend_contract_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2",
+  "input": {
+    "dtype": "int8",
+    "shape_signature": [
+      -1,
+      32,
+      40,
+      1
+    ],
+    "scale": 0.04249212518334389,
+    "zero_point": -92
+  },
+  "output": {
+    "dtype": "int8",
+    "shape_signature": [
+      -1,
+      8
+    ],
+    "scale": 0.00390625,
+    "zero_point": -128
+  },
+  "tensor_dtype_counts": {
+    "int32": 8,
+    "int8": 32
+  },
+  "floating_point_tensor_count": 0,
+  "operators": [
+    "ADD",
+    "CONV_2D",
+    "DELEGATE",
+    "DEPTHWISE_CONV_2D",
+    "FULLY_CONNECTED",
+    "MAX_POOL_2D",
+    "MEAN",
+    "MUL",
+    "SOFTMAX"
+  ],
+  "forbidden_conversion_operators": [],
+  "model_path": "exports\\pcen_full_chain_v2_smoke_single\\runs\\PCEN\\model.h5",
+  "tflite_path": "exports\\pcen_full_chain_v2_smoke_single\\runs\\PCEN\\model.int8.tflite",
+  "tflite_bytes": 49984,
+  "tflite_sha256": "fa8987fde850af2c518e5df4861cad9b3d071198134db58c20e326a2898621a7",
+  "keras_h5_bytes": 175704,
+  "output_activation": "softmax",
+  "representative_samples_requested": 256,
+  "representative_sources": [
+    "exports\\pcen_full_chain_v2_smoke_single\\runs\\PCEN\\calibration.npy"
+  ],
+  "conversion_seconds": 1.687129900092259,
+  "tensorflow_version": "2.19.0",
+  "frontend_runtime": {
+    "revision": 2,
+    "channels": [
+      "PCEN"
+    ],
+    "feature_specs": [
+      {
+        "kind": "PCENStateful",
+        "mel_bands": 40,
+        "coefficients": null,
+        "shape": [
+          32,
+          40
+        ],
+        "base_frontend_sha256": "89fd9a92831115045ebba43b9ecb7b7aa7c7227674bc430e4f11822885d7b4c2",
+        "revision": 2,
+        "state_policy": "carry_iir_delay_within_recording",
+        "gap_policy": "process_context_or_reset",
+        "stft_policy": "legacy_window_local_32_frames",
+        "initialization": "librosa_default_zi",
+        "sha256": "5236a2eeb7a611ce36285b724da176283d70bf0fbeb1a99d63bfa3d4e359f689"
+      }
+    ],
+    "normalization": [
+      [
+        0.44741801367918127,
+        0.2916002467299787
+      ]
+    ],
+    "normalization_scope": "external to model; fitted on training only or explicit identity",
+    "calibration_domain": "model_input",
+    "pcen_boundary": "source/SSW original recording; DB3V physical 8-second file",
+    "stft_policy": "legacy window-local 32 frames; carry PCEN IIR state only",
+    "firmware_status": "requires frontend API v2 implementation and hardware validation",
+    "model_sha256": "490ccbada1bc8c624482cf68a8fc5229391e8beecbec6e84b2ce1e8d9c76527a"
+  }
+}
