@@ -1,8 +1,10 @@
 # BirdSound-TinyML · 鸟声分类训练与部署
 
-**迁移与复现（2026-12-02）**：环境安装、数据链接、固定划分恢复及缓存重建见[迁移指南](docs/PORTABILITY.md)。数据集不随Git上传；官方链接和校验见 `reproducibility/dataset_links.json`。当前10 seed研究已完成80个模型、480份公开评估，见[结果表](exports/pcen_multiseed_public_v3/multiseed_summary.csv)；下文“尚未训练”为设计阶段历史记录。
+**继续研究或开启新聊天**。从[研究交接](docs/RESEARCH_HANDOFF.md)开始，了解离线鸟声识别路线、已有结果和域偏移引导的少样本微调方案。
 
-**多 seed 与公开测试扩展（2026-11-16）**：已冻结 10 seed × 8 方法方案（80 个模型，复用 seed 42 的 8 个检查点，新增训练 72 个）；POW/HSN/SNE 共 40,316 个测试片段及 SSW support 10,080 个校准片段的缓存已就绪。尚未启动新增训练或开启新域模型评分；完整 SSW 195,120 段仅清单就绪。见[验证协议](docs/MULTISEED_PUBLIC_VALIDATION_V3.md)。
+**迁移与复现（2026-12-02）**：环境安装、数据链接、固定划分恢复及缓存重建见[迁移指南](docs/PORTABILITY.md)。数据集不随Git上传；官方链接和校验见 `reproducibility/dataset_links.json`。当前10 seed研究已完成80个模型、480份公开评估，见[结果表](exports/pcen_multiseed_public_v3/multiseed_summary.csv)。
+
+**多 seed 与公开测试扩展（2026-11-16）**：POW、HSN、SNE 共 40,316 个测试片段，SSW support 共 10,080 个校准片段。10 seed × 8 方法的训练、量化和公开测试已完成。完整扩展 SSW 的 195,120 段清单已就绪。见[验证协议](docs/MULTISEED_PUBLIC_VALIDATION_V3.md)。
 
 **旧 PCEN 清理（2026-11-16）**：主入口只保留连续状态版，旧重置实现集中到历史兼容模块，取消隐式旧数据回退；42 份重复缓存合并为只读硬链接，约减少 1.10 GiB 占用。正式对照与结果保持不变，见[清理归档与恢复说明](archives/pcen_reset_cleanup_20261116/README.md)。
 
